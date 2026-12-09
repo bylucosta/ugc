@@ -428,6 +428,22 @@ section{scroll-margin-top:68px}
   .etapas li,.etapas li:nth-child(even){padding:0;border-left:0}
   .etapas li+li{border-top:1px solid #FFFFFF40;padding-top:24px;margin-top:24px}
 }
+/* ===== SÓ NO CELULAR: ordem das seções, faixa azul clara e título do Sobre acima da foto ===== */
+@media (max-width:520px){
+  /* ordem: capa → faixa de palavras → destaques → sobre mim → resto (no computador continua igual) */
+  main{display:flex;flex-direction:column}
+  #capa{order:-3} #faixa-palavras{order:-2} #destaques{order:-1}
+  /* faixa de palavras: fundo azul claro, palavras em azul-escuro */
+  .faixa-palavras{background:var(--ceu)}
+  .faixa-palavras .trilho li{color:var(--marinho)}
+  /* sobre mim: "sobre mim ✶" e o título vêm antes da foto */
+  .sobre .wrap{display:flex;flex-direction:column;gap:0}
+  .sobre-texto{display:contents}
+  .sobre-texto .rotulo{order:1}
+  .sobre-texto h2{order:2;margin:10px 0 30px}
+  .sobre-foto{order:3;margin-bottom:56px}
+  .sobre-corpo,.sobre .foco,.sobre .etiquetas{order:4}
+}
 @media (max-width:520px){
   :root{--lado:16px}
   .logo{font-size:20px}
