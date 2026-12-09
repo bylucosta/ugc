@@ -505,6 +505,33 @@ br.so-cel{display:none}
   .rodape .wrap{padding-right:76px}
   .btn{padding:13px 18px}
 }
+/* ===== Curiosidades na foto do Sobre mim: SÓ NO COMPUTADOR (tela grande + mouse) ===== */
+.curio,.dica-mouse{display:none}
+@media (hover:hover) and (pointer:fine) and (min-width:981px){
+  .curio{display:block;position:absolute;z-index:2;inset:11px;border-radius:3px;overflow:hidden;background:rgba(19,36,74,.66);opacity:0;pointer-events:none;transition:opacity .2s}
+  .polaroid.tem-curio:hover .curio,.polaroid.tem-curio:focus-visible .curio{opacity:1;transition:opacity .25s}
+  .polaroid.tem-curio{cursor:default}
+  .polaroid.tem-curio:focus-visible{outline:3px solid var(--pink);outline-offset:4px}
+  .nota{position:absolute;font:700 26px/.95 var(--f-mao);white-space:nowrap}
+  .nota-in{display:flex;align-items:center;gap:6px}
+  .nota-linhas{display:flex;flex-direction:column;align-items:center}
+  .nota-linhas span{display:flex;align-items:center;gap:6px}
+  .nota svg{flex:none;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+  .nota svg *{stroke-dasharray:1;stroke-dashoffset:0}
+  .nota .ic-seta{width:40px;height:40px;margin-top:22px}
+  .nota .ic-circulo{position:absolute;left:-16px;top:-10px;width:calc(100% + 32px);height:calc(100% + 20px);max-width:none}
+  .nota .ic-bola{width:24px;height:24px}
+  .nota .ic-pata{width:24px;height:24px}
+  .nota .ic-folha{width:24px;height:24px}
+  .nota .ic-coracao{width:22px;height:22px}
+  .polaroid.tem-curio:hover .nota-in,.polaroid.tem-curio:focus-visible .nota-in{animation:curio-pop .3s ease both;animation-delay:calc(var(--i) * 70ms)}
+  .polaroid.tem-curio:hover .nota svg *,.polaroid.tem-curio:focus-visible .nota svg *{animation:curio-traco .5s ease both;animation-delay:calc(var(--i) * 70ms + .1s)}
+  .dica-mouse:not([hidden]){display:flex;align-items:flex-end;gap:2px;position:absolute;z-index:4;right:0;bottom:-44px;font:700 20px/1 var(--f-mao);color:var(--verde);pointer-events:none;transition:opacity .2s}
+  .dica-mouse svg{width:30px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:10px}
+  .polaroid.tem-curio:hover ~ .dica-mouse,.polaroid.tem-curio:focus-visible ~ .dica-mouse{opacity:0}
+}
+@keyframes curio-pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+@keyframes curio-traco{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -575,7 +602,9 @@ br.so-cel{display:none}
   <div class="wrap">
     <div class="sobre-foto">
       <div class="listras barra" aria-hidden="true"></div>
-      <div class="polaroid fita-1"><div class="foto" id="sobre-foto"></div></div>
+      <div class="polaroid fita-1" id="sobre-polaroid"><div class="foto" id="sobre-foto"></div></div>
+      <!-- dica do efeito de curiosidades (só aparece no computador; sai de DADOS.curiosidades) -->
+      <p class="dica-mouse" id="dica-mouse" aria-hidden="true" hidden><svg viewBox="0 0 30 26"><path d="M28 22 C 20 22, 10 16, 6 5"/><path d="M2 10 L 6 4 L 11 9"/></svg>passa o mouse aqui ✶</p>
       <svg class="sol sol-mini" viewBox="0 0 70 70" aria-hidden="true"><g fill="none" stroke="#1F8A5B" stroke-width="4" stroke-linecap="round"><path d="M35 22c7 0 12 5 12 12s-5 12-12 12-12-5-12-12c0-5 4-9 9-9s8 3 8 7-3 6-6 6"/><path d="M35 6v8M35 56v8M6 35h8M56 35h8M14 14l6 6M50 50l6 6M56 14l-6 6M14 56l6-6"/></g></svg>
       <span class="assinatura" id="assinatura" aria-hidden="true"></span>
     </div>
@@ -826,6 +855,45 @@ function foto(alvo, src, alt, dica){
   img.onerror = poe;
   img.src = caminho(src);
   box.appendChild(img);
+}
+
+/* ---------- curiosidades na foto do Sobre mim (o CSS só mostra no computador) ---------- */
+var RABISCOS = {
+  seta:    '<svg class="ic-seta" viewBox="0 0 40 40"><path pathLength="1" d="M3 4 C 18 3, 30 12, 33 31"/><path pathLength="1" d="M25 25 L 33 33 L 38 22"/></svg>',
+  circulo: '<svg class="ic-circulo" viewBox="0 0 110 60" preserveAspectRatio="none"><path pathLength="1" d="M14 30 C 8 12, 42 3, 72 6 C 98 9, 108 26, 96 42 C 84 56, 30 58, 12 46 C 3 39, 8 28, 22 22"/></svg>',
+  bola:    '<svg class="ic-bola" viewBox="0 0 30 30"><circle pathLength="1" cx="15" cy="15" r="12"/><path pathLength="1" d="M15 15 C 14 10, 12 6, 9 4"/><path pathLength="1" d="M15 15 C 21 13, 25 15, 27 18"/><path pathLength="1" d="M15 15 C 13 20, 10 23, 6 24"/></svg>',
+  pata:    '<svg class="ic-pata" viewBox="0 0 30 30"><path pathLength="1" d="M9 21 C 9 15, 21 15, 21 21 C 21 26, 9 26, 9 21 Z"/><ellipse pathLength="1" cx="5" cy="13" rx="2.5" ry="3.2"/><ellipse pathLength="1" cx="11" cy="7.5" rx="2.5" ry="3.2"/><ellipse pathLength="1" cx="19" cy="7.5" rx="2.5" ry="3.2"/><ellipse pathLength="1" cx="25" cy="13" rx="2.5" ry="3.2"/></svg>',
+  folha:   '<svg class="ic-folha" viewBox="0 0 30 30"><path pathLength="1" d="M4 26 C 3 12, 13 4, 27 4 C 27 18, 18 26, 4 26 Z"/><path pathLength="1" d="M4 26 L 19 11"/></svg>',
+  coracao: '<svg class="ic-coracao" viewBox="0 0 30 30"><path pathLength="1" d="M15 26 C 4 18, 2 10, 8 6 C 12 4, 15 7, 15 10 C 15 7, 18 4, 22 6 C 28 10, 26 18, 15 26 Z"/></svg>'
+};
+function montarCuriosidades(lista){
+  var pol = $('sobre-polaroid'), dica = $('dica-mouse');
+  if (!pol || !lista.length) return;   // lista vazia = sem efeito
+  var camada = el('div', 'curio'); camada.setAttribute('aria-hidden', 'true');
+  lista.forEach(function(c, i){
+    var nota = el('div', 'nota');
+    ['top','left','right','bottom'].forEach(function(k){ if (cheio(c[k])) nota.style[k] = c[k]; });
+    nota.style.color = c.cor || '#FFFFFF';
+    nota.style.transform = 'rotate(' + (Number(c.giro) || 0) + 'deg)';
+    nota.style.setProperty('--i', i);
+    var ic = RABISCOS[c.icone] || '';
+    var linhas = String(c.texto || '').split('\n').map(function(t){ return '<span>' + h(t) + '</span>'; });
+    if (ic && c.lado === 'depois') linhas[linhas.length-1] = linhas[linhas.length-1].replace(/<\/span>$/, ic + '</span>');
+    if (ic && c.lado === 'antes')  linhas[0] = linhas[0].replace(/^<span>/, '<span>' + ic);
+    var dentro = '<div class="nota-linhas">' + linhas.join('') + '</div>';
+    if (ic && c.lado === 'volta') dentro += ic;
+    var inn = el('div', 'nota-in'); inn.style.position = 'relative'; inn.innerHTML = dentro;
+    nota.appendChild(inn); camada.appendChild(nota);
+  });
+  pol.appendChild(camada);
+  pol.classList.add('tem-curio');
+  pol.tabIndex = 0;
+  // leitor de tela: lê as curiosidades como texto normal
+  var leitor = el('p', 'so-leitor');
+  leitor.textContent = 'Curiosidades: ' + lista.map(function(c){ return String(c.texto).replace(/\n/g,' '); }).join(', ') + '.';
+  leitor.id = 'curio-texto'; pol.appendChild(leitor);
+  pol.setAttribute('aria-describedby', 'curio-texto');
+  if (dica) dica.hidden = false;
 }
 
 /* ---------- vídeos ---------- */
@@ -1101,6 +1169,7 @@ function montar(){
 
   // SOBRE
   foto('sobre-foto', D.fotoSobre, D.nome + ' no dia a dia', 'Você no dia a dia: gravando, editando ou na sua rotina. Luz natural.');
+  montarCuriosidades(D.curiosidades || []);
   var corpo = $('sobre-corpo');
   if (D.sobreTexto.length) corpo.innerHTML = D.sobreTexto.map(function(t){ return '<p>' + h(t) + '</p>'; }).join('');
   else corpo.appendChild(lacuna('texto', 'Escreva 3 ou 4 frases em primeira pessoa: quem você é, onde mora, sua rotina e por que as marcas combinam com você.', 'DADOS.sobreTexto'));
@@ -1347,6 +1416,17 @@ var DADOS = {
   sobreTexto: [
     "Sou publicitária, formada pela ESPM, tenho 27 anos e 6 anos de experiência no marketing de multinacionais. Hoje uso essa bagagem para criar conteúdo UGC, unindo estratégia e criatividade em vídeos autênticos, que geram conexão de verdade com quem assiste.",
     "Sou daquelas que sempre acham um jeito mais prático de fazer as coisas. E é assim que eu mostro o seu produto: dentro de uma rotina de verdade, do jeito que eu contaria para uma amiga."
+  ],
+  // Curiosidades que aparecem ao passar o mouse na foto do Sobre mim (SÓ NO COMPUTADOR). Lista vazia = sem efeito.
+  // texto: use \n para quebrar em 2 linhas | cor: cor do texto e do rabisco | icone: seta, circulo, bola, pata, folha, coracao
+  // lado: "antes" ou "depois" do texto (o circulo fica em volta) | top/left/right/bottom: posição em % da foto | giro: graus
+  curiosidades: [
+    { texto: "publicitária",        cor: "#EDE34A", icone: "seta",    lado: "depois", top: "1.5%", left: "27%",  giro: -3 },
+    { texto: "27 anos",             cor: "#FFFFFF", icone: "circulo", lado: "volta",  top: "21%",  left: "9%",   giro: -7 },
+    { texto: "fã de\nesportes",     cor: "#FFFFFF", icone: "bola",    lado: "depois", top: "36%",  right: "11%", giro: 5 },
+    { texto: "mãe de pet",          cor: "#FFFFFF", icone: "pata",    lado: "antes",  top: "54%",  left: "10%",  giro: -5 },
+    { texto: "consumo\nconsciente", cor: "#7DDCAA", icone: "folha",   lado: "depois", top: "63%",  right: "13%", giro: 3 },
+    { texto: "ama se cuidar",       cor: "#FFFFFF", icone: "coracao", lado: "antes",  bottom: "7%", left: "13%",  giro: -4 }
   ],
   // Palavras da faixa que passa rolando logo abaixo da capa. Lista vazia = faixa escondida.
   palavrasChave: ["UGC", "criativos para redes sociais", "roteiros que vendem", "fotos UGC", "@bylucosta_"],
