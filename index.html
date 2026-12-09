@@ -443,7 +443,30 @@ section{scroll-margin-top:68px}
   .sobre-texto h2{order:2;margin:10px 0 30px}
   .sobre-foto{order:3;margin-bottom:56px}
   .sobre-corpo,.sobre .foco,.sobre .etiquetas{order:4}
+  /* nichos do sobre: 2 linhas centralizadas (2 maiores em cima, 3 menores embaixo) */
+  .sobre .etiquetas{justify-content:center;gap:8px 6px}
+  .sobre .etiqueta{font-size:12px;padding:6px 10px}
+  .sobre .etiquetas li:nth-child(1){order:1} .sobre .etiquetas li:nth-child(5){order:2}
+  .sobre .etiquetas li.quebra{order:3}
+  .sobre .etiquetas li:nth-child(2){order:4} .sobre .etiquetas li:nth-child(3){order:5} .sobre .etiquetas li:nth-child(6){order:6}
+  /* destaques: botão "Quero um desses" vem depois dos vídeos */
+  .destaques .wrap{display:flex;flex-direction:column;gap:0;align-items:flex-start;text-align:left}
+  .dest-cards{align-self:stretch}
+  .dest-intro{display:contents}
+  .dest-cards{order:1}
+  .dest-intro .btn{order:2;align-self:flex-start;margin-top:22px}
+  /* carrossel: título em cima → carrossel → outros carrosséis → botão de orçamento */
+  .car{display:flex;flex-direction:column;gap:0;align-items:stretch}
+  .car-info{display:contents}
+  .car-tag{order:1} .car-titulo{order:2}
+  .car-tag,.car-titulo,.car-outros-rot{text-align:center}
+  .car-palco{order:3}
+  .car-outros-rot{order:4} .car-outros{order:5}
+  .car .btn-preto{order:6;align-self:center;margin-top:28px}
 }
+/* quebra de linha que só existe no celular */
+br.so-cel{display:none}
+@media (max-width:520px){ br.so-cel{display:inline} }
 @media (max-width:520px){
   :root{--lado:16px}
   .logo{font-size:20px}
@@ -603,7 +626,7 @@ section{scroll-margin-top:68px}
     <div class="galeria-topo">
       <p class="rotulo">categorias ✶</p>
       <h2 class="titulo">Trabalhos <em>por nicho</em></h2>
-      <p class="sub">Clique em um nicho para ver os trabalhos da categoria.</p>
+      <p class="sub">Clique em um nicho para ver <br class="so-cel">os trabalhos da categoria.</p>
       <div class="abas" role="tablist" aria-label="Nichos" id="abas"></div>
     </div>
     <div class="grade" role="tabpanel" id="grade" aria-live="polite"></div>
@@ -617,7 +640,7 @@ section{scroll-margin-top:68px}
       <div>
         <h2 class="titulo">Carrosséis <em>&amp; fotos</em></h2>
       </div>
-      <p class="sub">Além dos vídeos: carrosséis pro feed e fotos<br>de produto e lifestyle prontas pra anúncio.</p>
+      <p class="sub">Além dos vídeos: carrosséis pro feed e fotos<br>de produto &amp; lifestyle prontas pra anúncio.</p>
     </div>
 
     <div class="car" id="car">
@@ -650,7 +673,7 @@ section{scroll-margin-top:68px}
 <section class="servicos" id="servicos">
   <div class="wrap">
     <p class="rotulo">serviços ✶</p>
-    <h2 class="titulo">Como podemos <em>trabalhar juntos?</em></h2>
+    <h2 class="titulo">Como podemos <br class="so-cel"><em>trabalhar juntos?</em></h2>
     <p class="sub">Cada formato tem um objetivo: anunciar, vender ou construir marca. Me conta o seu que eu monto o formato certo pra você.</p>
     <div class="serv-cards" id="serv-cards"></div>
     <div class="serv-acao"><a class="btn btn-preto" data-zap target="_blank" rel="noopener">Quero um orçamento</a></div>
@@ -661,7 +684,7 @@ section{scroll-margin-top:68px}
 <section class="faixa-escura" id="como">
   <div class="wrap">
     <p class="rotulo">como eu trabalho ✶</p>
-    <h2 class="titulo">Como eu trabalho <em>com as marcas</em></h2>
+    <h2 class="titulo">Como eu trabalho <br class="so-cel"><em>com as marcas</em></h2>
     <p class="sub">da primeira ideia ao vídeo pronto</p>
     <ol class="etapas" id="etapas"></ol>
   </div>
