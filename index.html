@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luísa Costa · portfólio UGC</title>
+<meta name="description" content="Luísa Costa, UGC creator em São Paulo: beleza e autocuidado, casa e decor, bem-estar e fit, comidas e bebidas e experiências. Conteúdo que converte, com cara de conversa.">
+
+<!-- Prévia do link no WhatsApp. Depois de publicar, troque MEU-LINK pelo endereço real do site (nas duas linhas). -->
+<meta property="og:title" content="Luísa Costa · UGC creator">
+<meta property="og:description" content="Conteúdo que converte, com cara de conversa">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://MEU-LINK/">
+<meta property="og:image" content="https://MEU-LINK/midia/capa.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Caveat:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --papel:#FBFAF7;     /* fundo principal (com textura) */
+  --branco:#FFFFFF;    /* cards, molduras de foto, inputs */
+  --ceu:#8FB8E8;       /* listras, botões principais, fundos leves */
+  --ceu-claro:#DCE8F7; /* listras das lacunas, fundos bem suaves */
+  --marinho:#13244A;   /* texto, contornos, faixas escuras, rodapé */
+  --pink:#D6247A;      /* destaques */
+  --limao:#EDE34A;     /* só detalhes: sol, estrelinhas, fita */
+  --verde:#1F8A5B;     /* só detalhes: letra à mão, ícones pequenos */
+  --marinho70:#13244AB3;
+  --claro:#E3EAF5;
+  --f-nome:"Anton", Impact, "Arial Narrow", sans-serif;
+  --f-titulo:"Instrument Serif", Georgia, serif;
+  --f-mao:"Caveat", "Comic Sans MS", cursive;
+  --f-texto:"DM Sans", system-ui, "Segoe UI", sans-serif;
+  --linha:1.5px solid var(--marinho);
+  --sombra:0 10px 24px #13244A22;
+  --larg:1200px;
+  --lado:32px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:linear-gradient(#FBFAF799,#FBFAF799),var(--papel) url("midia/papel.jpg") repeat;background-size:auto,600px auto;color:var(--marinho);font:400 16px/1.6 var(--f-texto);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video,svg{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+section{scroll-margin-top:68px}
+.wrap{max-width:var(--larg);margin:0 auto;padding:0 var(--lado)}
+
+/* rótulos à mão e títulos-assinatura */
+.rotulo{font:700 22px/1.2 var(--f-mao);color:var(--verde)}
+.titulo{font:400 clamp(30px,4vw,44px)/1.08 var(--f-nome);text-transform:uppercase;letter-spacing:.005em;color:var(--marinho)}
+.mao,.titulo em{font-family:var(--f-titulo);font-style:italic;font-weight:400;text-transform:none;color:var(--pink);font-size:1.12em;letter-spacing:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- assinatura gráfica ---------- */
+.listras{background:repeating-linear-gradient(90deg,var(--ceu) 0 14px,var(--branco) 14px 28px)}
+/* foto colada (polaroid) com fita */
+.polaroid{position:relative;background:var(--branco);padding:11px;border-radius:6px;box-shadow:var(--sombra);transform:rotate(-2deg)}
+.polaroid .foto{aspect-ratio:4/5;border-radius:3px;overflow:hidden;background:var(--papel)}
+.polaroid .foto img{width:100%;height:100%;object-fit:cover}
+#capa-foto img{object-position:50% 29%} /* capa: olhar na altura do título, cabelo inteiro (sem zoom). Menor = foto desce; maior = sobe */
+.fita::before,.fita::after,.fita-1::before{content:"";position:absolute;z-index:3;width:70px;height:22px;opacity:.85;pointer-events:none}
+.fita::before,.fita-1::before{background:var(--limao);top:-11px;left:18px;transform:rotate(-8deg)}
+.fita::after{background:var(--pink);top:-10px;right:18px;transform:rotate(7deg)}
+.sol{width:110px;height:110px}
+/* pílula de busca */
+.busca{display:inline-flex;align-items:center;gap:14px;background:var(--branco);border:var(--linha);border-radius:999px;padding:6px 6px 6px 20px;font:500 15px/1 var(--f-texto);color:var(--marinho)}
+.busca .lupa{width:28px;height:28px;border-radius:50%;background:var(--ceu);display:grid;place-items:center}
+.busca .lupa svg{width:15px;height:15px}
+
+/* ---------- botões em pílula ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;font:500 14px/1 var(--f-texto);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:var(--linha);transition:transform .15s ease, box-shadow .15s ease;white-space:nowrap}
+.btn::after{content:"→";font-size:16px;letter-spacing:0}
+.btn:hover{transform:translateY(-2px);box-shadow:3px 3px 0 var(--marinho)}
+.btn-ceu{background:var(--ceu);color:var(--marinho)}
+.btn-preto{background:var(--marinho);color:var(--branco)}
+.btn-preto:hover{box-shadow:3px 3px 0 var(--pink)}
+.btn-contorno{background:transparent;color:var(--marinho)}
+.btn:focus-visible,.aba:focus-visible,.etiqueta:focus-visible,.vbox:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.botoes{display:flex;flex-wrap:wrap;gap:12px}
+
+/* ---------- lacunas listradas (o que ainda falta colocar) ---------- */
+.lacuna{width:100%;height:100%;min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px;text-align:center;
+  background:repeating-linear-gradient(135deg,var(--ceu-claro) 0 10px,var(--branco) 10px 20px);border:2px dashed #13244A80;border-radius:inherit;color:var(--marinho)}
+.lacuna svg{width:30px;height:30px;color:var(--marinho)}
+.lacuna p{font:500 13px/1.45 var(--f-texto);max-width:30ch}
+.lacuna code{font:600 12px/1.3 ui-monospace,Consolas,monospace;background:var(--branco);border:1px solid #13244A80;border-radius:6px;padding:3px 6px;word-break:break-all}
+.lac-mini{display:inline-block;font:500 12px/1.4 var(--f-texto);letter-spacing:0;text-transform:none;color:var(--marinho);padding:3px 9px;border:1.5px dashed #13244A80;border-radius:8px;
+  background:repeating-linear-gradient(135deg,var(--ceu-claro) 0 6px,var(--branco) 6px 12px)}
+
+/* ---------- menu ---------- */
+.menu{position:sticky;top:0;z-index:40;background:linear-gradient(#FBFAF799,#FBFAF799),var(--papel) url("midia/papel.jpg") repeat;background-size:auto,600px auto;border-bottom:var(--linha)}
+.menu .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:18px}
+.logo{font:400 23px/1 var(--f-nome);text-transform:uppercase;text-decoration:none;letter-spacing:.02em;display:flex;align-items:center;gap:6px;color:var(--marinho)}
+.logo span{color:var(--pink)}
+.menu nav{display:flex;align-items:center;gap:20px}
+.menu nav a{font:500 12px/1 var(--f-texto);letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.menu nav a:not(.btn):hover{color:var(--pink)}
+.menu .btn{padding:10px 16px;font-size:12px;gap:8px}
+.menu .btn::after{font-size:14px}
+.menu-abrir{display:none;background:var(--branco);border:var(--linha);border-radius:999px;padding:7px 14px;font:500 12px/1 var(--f-texto);letter-spacing:.08em;text-transform:uppercase;color:var(--marinho)}
+
+/* ---------- capa ---------- */
+.capa{padding:0 0 80px;overflow:hidden}
+.faixa-topo{height:40px}
+.capa .wrap{display:grid;grid-template-columns:1.35fr .9fr;gap:56px;align-items:center;padding-top:56px}
+/* coluna do texto ocupa a altura da foto: botões descem até a base da polaroid */
+.capa .wrap{align-items:stretch;grid-template-columns:1.45fr .8fr}
+/* bloco de texto inteiro centralizado na altura da foto (o padding de baixo desconta a anotação "eu, de verdade") */
+.capa-texto{container-type:inline-size;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 0 76px}
+.capa-texto .frase-h1{margin-bottom:32px}
+.capa-texto .busca{margin:0}
+.capa-texto .botoes{margin-top:44px}
+.capa-topo{align-self:stretch}
+.capa .oi{font-size:30px}
+/* título em 2 linhas: a fonte acompanha a largura da coluna pra nunca quebrar em 3 */
+.frase-h1{font:400 clamp(22px,8.4vw,88px)/.98 var(--f-nome);font-size:clamp(22px,10.2cqi,88px);text-transform:uppercase;color:var(--marinho);margin:16px 0 36px;align-self:stretch}
+.frase-h1 span,.frase-h1 em{display:block;white-space:nowrap}
+.frase-h1 em{font-family:var(--f-titulo);font-style:italic;font-weight:400;text-transform:none;color:var(--pink);letter-spacing:-.01em;font-size:1em}
+.capa .busca{margin-bottom:16px}
+.etiquetas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px;list-style:none}
+.etiqueta{background:var(--branco);border:var(--linha);border-radius:999px;padding:6px 12px;font:400 13px/1.2 var(--f-texto);color:var(--marinho);text-transform:lowercase}
+.etiqueta:hover{background:var(--ceu-claro)}
+
+.capa-foto{position:relative;max-width:390px;width:100%;justify-self:center}
+.cola{position:relative}
+.cola .bloco{position:absolute;inset:0;transform:translate(20px,20px);border-radius:18px;border:var(--linha)}
+.sol-capa{position:absolute;z-index:4;right:-62px;top:-66px;animation:girar 40s linear infinite}
+@keyframes girar{to{transform:rotate(360deg)}}
+.gira{transform-origin:100px 100px;animation:girar 22s linear infinite}
+.sticker-gato{position:absolute;z-index:4;left:-26px;bottom:-26px;width:90px;height:auto;transform:rotate(-3deg)}
+.anota{display:flex;align-items:flex-start;justify-content:flex-end;gap:4px;margin-top:30px;font:700 26px/1 var(--f-mao);color:var(--verde)}
+.anota span{transform:rotate(-3deg);margin-top:18px}
+.anota svg{width:64px;height:46px}
+
+/* ---------- sobre ---------- */
+.sobre{padding:96px 0 88px;background:var(--branco)}
+.sobre .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:72px;align-items:center}
+.sobre-foto{position:relative;padding-left:34px}
+.sobre-foto .barra{position:absolute;left:0;top:10%;bottom:10%;width:18px;border-radius:4px;border:var(--linha)}
+.sobre-foto .polaroid{transform:rotate(2deg)}
+.sol-mini{position:absolute;z-index:4;top:-34px;right:-14px;width:70px;height:70px}
+.sobre-texto h2{margin:10px 0 22px}
+/* o nome em itálico com a mesma altura visual das letras em caixa alta */
+.sobre-texto h2 em{font-size:1.18em;line-height:.8}
+.sobre-corpo{font-size:16px;max-width:52ch;margin-bottom:22px}
+.sobre-corpo p+p{margin-top:12px}
+/* assinatura "colada" no canto de baixo à esquerda da foto */
+.assinatura{position:absolute;z-index:4;left:-4px;bottom:-26px;font:700 52px/1 var(--f-mao);color:var(--marinho);transform:rotate(-8deg)}
+.foco{font:500 15px/1.4 var(--f-texto);color:var(--pink);margin:40px 0 14px}
+.sobre .etiquetas{margin-bottom:0}
+/* quebra a lista ao meio pra ficar equilibrada (3 em cima, 2 embaixo) */
+.etiquetas .quebra{flex-basis:100%;height:0}
+
+/* faixa de marcas que passa rolando */
+.faixa-marcas{padding:16px 0;overflow:hidden}
+.trilho{display:flex;width:max-content;animation:rolar 45s linear infinite}
+.trilho ul{display:flex;align-items:center;gap:44px;padding-right:44px;list-style:none}
+.trilho li{font:400 28px/1 var(--f-nome);text-transform:uppercase;color:var(--marinho70);display:flex;align-items:center;gap:44px;white-space:nowrap}
+.trilho li::after{content:"✶";color:var(--pink);font-size:22px}
+.trilho img{height:34px;width:auto;filter:grayscale(1);opacity:.8}
+@keyframes rolar{to{transform:translateX(-50%)}}
+/* faixa de palavras-chave: mesma animação, fundo marinho */
+.faixa-palavras{background:var(--marinho);border-top:1.5px solid var(--ceu);border-bottom:1.5px solid var(--ceu);padding:15px 0}
+.faixa-palavras .trilho{animation-duration:60s}
+.faixa-palavras .trilho li{color:var(--branco);font-size:24px}
+
+/* ---------- carrosséis & fotos ---------- */
+.fotos{position:relative;padding:96px 0 0}
+/* divisória: listradinho azul e branco, igual ao de baixo do menu, só que fininho */
+.fotos::before{content:"";position:absolute;top:0;left:0;right:0;height:18px;background:repeating-linear-gradient(90deg,var(--ceu) 0 14px,var(--branco) 14px 28px)}
+.fotos-topo{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;margin-bottom:52px}
+.fotos-topo .sub{color:var(--marinho70);max-width:52ch}
+.car{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:72px;align-items:center;max-width:1040px;margin:0 auto}
+.car-moldura{position:relative;aspect-ratio:4/5}
+/* folhas empilhadas atrás, como num carrossel do feed */
+.car-moldura::before,.car-moldura::after{content:"";position:absolute;inset:0;border:var(--linha);border-radius:18px}
+.car-moldura::before{background:var(--ceu);transform:translate(16px,10px) rotate(2deg)}
+.car-moldura::after{background:var(--pink-claro,#F6C7DC);transform:translate(8px,5px) rotate(1deg)}
+.car-slide{position:relative;z-index:1;height:100%;background:var(--branco);border:var(--linha);border-radius:18px;overflow:hidden;cursor:zoom-in;box-shadow:var(--sombra)}
+.car-slide img{width:100%;height:100%;object-fit:cover;display:block}
+.car-slide .lacuna{background:repeating-linear-gradient(135deg,var(--ceu-claro) 0 14px,var(--branco) 14px 28px)}
+.car-slide.vazio{cursor:default}
+.car-conta{position:absolute;z-index:2;top:14px;right:14px;background:var(--marinho);color:var(--branco);font:600 13px/1 var(--f-texto);padding:7px 11px;border-radius:999px}
+.car-ctrl{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:26px}
+.car-seta{width:46px;height:46px;border-radius:50%;border:var(--linha);background:var(--branco);color:var(--marinho);font:400 26px/1 var(--f-texto);display:grid;place-items:center;padding-bottom:3px}
+.car-seta-cheia{background:var(--marinho);color:var(--branco)}
+.car-seta:disabled{opacity:.35;cursor:default}
+.car-pontos{display:flex;align-items:center;gap:7px}
+.car-pontos i{width:9px;height:9px;border-radius:999px;border:1.5px solid var(--marinho);transition:width .2s ease}
+.car-pontos i.ativo{width:24px;background:var(--pink);border-color:var(--pink)}
+.car-tag{font:600 12px/1.3 var(--f-texto);letter-spacing:.12em;text-transform:uppercase;color:var(--pink);margin-bottom:12px}
+.car-titulo{font:400 clamp(30px,3.4vw,42px)/1.05 var(--f-nome);text-transform:uppercase;color:var(--marinho);margin-bottom:22px}
+.car-outros-rot{font:700 22px/1.2 var(--f-mao);color:var(--verde);margin:40px 0 12px}
+.car-outros{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:520px}
+.car-mini{position:relative;aspect-ratio:4/5;border:var(--linha);border-radius:12px;overflow:hidden;background:repeating-linear-gradient(135deg,var(--ceu-claro) 0 8px,var(--branco) 8px 16px);padding:0;cursor:pointer;transition:transform .2s ease}
+.car-mini:hover{transform:translateY(-3px)}
+.car-mini img{width:100%;height:100%;object-fit:cover;display:block}
+.car-mini span{position:absolute;left:6px;bottom:6px;background:var(--branco);border-radius:999px;font:600 12px/1 var(--f-texto);padding:4px 7px;color:var(--marinho)}
+.car-mini[aria-pressed="true"]{border:3px solid var(--pink);box-shadow:4px 4px 0 var(--pink)}
+
+/* fotos UGC: duas fileiras passando em sentidos opostos */
+.fotos-sub{font:400 clamp(30px,3.4vw,42px)/1.05 var(--f-nome);text-transform:uppercase;color:var(--marinho);margin:96px 0 26px;display:flex;align-items:center;justify-content:center;gap:12px}
+.fotos-sub span{color:var(--pink);font-size:.6em}
+.fotos-sub em{font-family:var(--f-titulo);font-style:italic;text-transform:none;color:var(--pink);font-size:1.1em}
+.fotos-faixas{display:flex;flex-direction:column;gap:14px;padding-bottom:96px}
+.fotos-fila{background:var(--marinho);border-top:1.5px solid var(--ceu);border-bottom:1.5px solid var(--ceu);padding:12px 0;overflow:hidden}
+.fotos-trilho{display:flex;width:max-content;animation:rolar 70s linear infinite}
+.fotos-fila.volta .fotos-trilho{animation-direction:reverse;animation-duration:80s}
+.fotos-fila:hover .fotos-trilho{animation-play-state:paused}
+.fotos-trilho ul{display:flex;gap:14px;padding-right:14px;list-style:none}
+.foto-card{width:190px;color:var(--branco);background:none;border:0;padding:0;text-align:left;cursor:zoom-in}
+.foto-card b{display:block;font:600 12px/1 var(--f-texto);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.foto-card .fq{display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:repeating-linear-gradient(135deg,#ffffff14 0 8px,transparent 8px 16px);border:1.5px dashed #FFFFFF55}
+.foto-card .fq img{width:100%;height:100%;object-fit:cover;display:block}
+.foto-card .fq.tem{border:0}
+.foto-card small{display:block;text-align:right;font:500 12px/1 var(--f-texto);margin-top:8px;color:var(--ceu)}
+.foto-card .vazia{display:flex;height:100%;align-items:center;justify-content:center;padding:12px;text-align:center;font:500 12px/1.4 var(--f-texto);color:#FFFFFFB3;word-break:break-all}
+.zoom-caixa{position:relative;max-width:min(92vw,720px)}
+.zoom-caixa img{display:block;max-width:100%;max-height:86vh;border-radius:16px;background:var(--branco)}
+
+/* ---------- serviços ---------- */
+.servicos{background:var(--ceu);padding:88px 0}
+.servicos .rotulo{color:var(--marinho)}
+.servicos h2{margin:10px 0 12px}
+.servicos .sub{color:var(--marinho);max-width:62ch;margin-bottom:44px}
+.serv-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;align-items:stretch}
+.serv-card{position:relative;background:var(--branco);border:2px dashed #13244A80;border-radius:18px;padding:30px 24px 24px;transform:rotate(-1deg)}
+.serv-card:nth-child(even){transform:rotate(1deg)}
+.serv-card::before{content:"";position:absolute;top:-11px;left:50%;width:70px;height:22px;margin-left:-35px;background:var(--limao);opacity:.85;transform:rotate(-6deg)}
+.serv-card:nth-child(even)::before{background:var(--pink);transform:rotate(5deg)}
+.serv-obj{display:inline-block;background:var(--ceu-claro);color:var(--marinho);font:500 12px/1 var(--f-texto);letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;border-radius:999px;margin-bottom:14px}
+.serv-card h3{font:400 24px/1.1 var(--f-nome);text-transform:uppercase;color:var(--marinho);margin-bottom:10px}
+.serv-card p{font-size:15px;color:var(--marinho)}
+.serv-card.destaque{border:2px solid var(--pink);box-shadow:6px 6px 0 var(--pink)}
+.serv-selo{position:absolute;top:-16px;right:-12px;background:var(--pink);color:var(--branco);font:700 20px/1 var(--f-mao);padding:8px 14px;border-radius:999px;transform:rotate(6deg);box-shadow:var(--sombra)}
+.serv-acao{text-align:center;margin-top:44px}
+
+/* ---------- vídeos ---------- */
+.vbox{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:var(--marinho);cursor:pointer}
+.vbox video{width:100%;height:100%;object-fit:cover}
+.vbox.vazio{cursor:default;background:var(--branco)}
+.vbox .play{position:absolute;left:12px;bottom:12px;width:40px;height:40px;border-radius:50%;background:var(--branco);color:var(--marinho);border:var(--linha);display:grid;place-items:center;font-size:14px;pointer-events:none}
+.res{position:absolute;top:12px;left:12px;z-index:2;background:var(--limao);color:var(--marinho);border:var(--linha);border-radius:999px;padding:6px 12px;font:700 13px/1 var(--f-texto);letter-spacing:.04em;text-transform:uppercase}
+.legenda{margin-top:12px}
+.legenda strong{display:flex;align-items:center;gap:8px;font:700 14px/1.3 var(--f-texto);letter-spacing:.06em;text-transform:uppercase}
+.legenda strong::after{content:"→";color:var(--pink)}
+.legenda small{display:block;font-size:13px;color:var(--marinho70);margin-top:4px}
+
+/* conteúdos em destaque: 3 iguais */
+.destaques{padding:96px 0;background:var(--marinho);color:var(--branco)}
+.destaques .rotulo{color:var(--ceu)}
+.destaques .titulo{color:var(--branco)}
+/* rosa um pouco mais claro que o padrão, pra ter leitura no fundo azul-escuro */
+.destaques .titulo em{color:#F27DB5}
+.destaques .dest-intro p{color:#FFFFFFCC}
+.destaques .legenda strong,.destaques .legenda small{color:var(--branco)}
+.destaques .legenda strong::after{color:#F27DB5}
+.destaques .wrap{display:grid;grid-template-columns:.55fr 1.9fr;gap:48px;align-items:center}
+.dest-intro h2{margin:10px 0 12px}
+.ondas{width:150px;margin-bottom:22px}
+.dest-intro p{color:var(--marinho70);margin-bottom:26px;max-width:32ch}
+.dest-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start}
+.dest-card .vbox{border:6px solid var(--pink);border-radius:22px;box-shadow:var(--sombra);transition:transform .25s ease, box-shadow .25s ease}
+.dest-card:nth-child(2) .vbox{border-color:var(--branco)}
+.dest-card:nth-child(3) .vbox{border-color:var(--ceu)}
+@media (hover:hover) and (pointer:fine){
+  .dest-card .vbox:not(.vazio):hover{transform:scale(1.05);box-shadow:0 14px 30px #13244A33}
+}
+
+/* galeria UGC */
+.galeria{padding:88px 0;background:linear-gradient(#FBFAF799,#FBFAF799),var(--papel) url("midia/papel.jpg") repeat;background-size:auto,600px auto}
+.galeria-topo{text-align:center;margin-bottom:30px}
+.galeria-topo h2{margin:10px 0 10px}
+.galeria-topo p.sub{color:var(--marinho70);margin-bottom:24px}
+.abas{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.aba{border:var(--linha);background:var(--branco);border-radius:999px;padding:11px 20px;font:500 13px/1 var(--f-texto);letter-spacing:.08em;text-transform:uppercase;color:var(--marinho)}
+.aba[aria-selected="true"]{background:var(--ceu)}
+.aba:hover{background:var(--ceu-claro)}
+.aba[aria-selected="true"]:hover{background:var(--ceu)}
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:780px;margin:0 auto}
+.grade .vbox{border:2px solid var(--marinho);border-radius:16px}
+.aviso{grid-column:1/-1;font:500 13px/1.4 var(--f-texto);color:var(--marinho70);border:1.5px dashed #13244A80;border-radius:10px;padding:10px 14px;background:var(--branco)}
+
+/* ---------- o que as marcas falam ---------- */
+.falam{background:var(--ceu);color:var(--marinho);padding:88px 0;position:relative;overflow:hidden}
+.falam h2{display:flex;align-items:flex-start;gap:14px;margin-bottom:40px;padding-right:150px}
+.aspas{font:400 104px/.7 var(--f-titulo);font-style:italic;color:var(--pink)}
+.selo-branco{position:absolute;right:48px;top:44px;width:130px;height:130px;transform:rotate(3deg)}
+.depos{display:grid;grid-template-columns:repeat(3,1fr)}
+.depos article{padding:0 30px;border-left:1px solid #13244A40;display:flex;flex-direction:column;gap:14px}
+.depos article:first-child{padding-left:0;border-left:0}
+.depos blockquote{font:500 16px/1.55 var(--f-texto);color:var(--marinho)}
+.depos blockquote::before{content:"“";display:block;font:400 48px/.6 var(--f-titulo);color:var(--pink);margin-bottom:8px}
+.depos img{border-radius:6px;border:10px solid var(--branco);box-shadow:var(--sombra)}
+.marca-tag{align-self:flex-start;background:var(--pink);color:var(--branco);font:400 18px/1 var(--f-nome);text-transform:uppercase;letter-spacing:.04em;padding:7px 12px;border-radius:6px}
+.depos small{font-size:14px;color:var(--marinho)}
+.atendidas{margin-top:56px;padding-top:28px;border-top:1px solid #13244A40}
+.atendidas p{font:700 13px/1 var(--f-texto);letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+.atendidas ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px 30px}
+.atendidas li{font:400 34px/1.1 var(--f-nome);text-transform:uppercase;color:var(--marinho)}
+
+/* ---------- como eu trabalho (faixa marinho) ---------- */
+.faixa-escura{background:var(--marinho);color:var(--branco);padding:72px 0}
+.faixa-escura .rotulo{color:var(--ceu)}
+.faixa-escura .titulo{color:var(--branco);margin:10px 0 8px}
+.faixa-escura .titulo em{color:var(--ceu)}
+.faixa-escura .sub{color:var(--claro);font-size:17px;margin-bottom:40px}
+.etapas{display:grid;grid-template-columns:repeat(4,1fr);list-style:none}
+.etapas li{padding:0 28px;border-left:1px solid #FFFFFF40}
+.etapas li:first-child{padding-left:0;border-left:0}
+.etapas .num{display:block;font:400 54px/1 var(--f-nome);color:var(--ceu);margin-bottom:14px}
+.etapas h3{font:700 19px/1.3 var(--f-texto);color:var(--branco)}
+.etapas .chamada{display:block;font:italic 400 22px/1.2 var(--f-titulo);color:var(--ceu);margin:4px 0 10px}
+.etapas p{font-size:15px;color:var(--claro)}
+
+/* ---------- contato ---------- */
+/* bloco único de contato, com cara de colagem (igual à foto da capa: listras atrás e fitas em cima) */
+.contato-cola{max-width:1060px;margin:0 auto}
+.rotulo-contato{max-width:1060px;margin:0 auto 26px;color:var(--pink)}
+.contato-cola .bloco{transform:translate(14px,14px)}
+.contato-grade{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center;background:var(--branco);border-radius:18px;padding:34px 36px;box-shadow:var(--sombra)}
+.contato-grade.fita::before{left:40px}
+.contato-grade.fita::after{right:40px}
+.contato-cola .sol-contato{position:absolute;z-index:4;right:-30px;top:-38px;width:76px;height:76px;animation:girar 40s linear infinite}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.email-copiado{margin-top:14px;font:500 14px/1.4 var(--f-texto);color:var(--marinho)}
+.email-copiado b{font-weight:700}
+/* formulário: um sombreado azul bem clarinho dentro do bloco branco */
+.orcamento{background:var(--ceu-claro);border-radius:16px;padding:22px}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.campos label{display:flex;flex-direction:column;gap:6px;font:500 13px/1.2 var(--f-texto);letter-spacing:.04em}
+.campos .largo{grid-column:1/-1}
+.campos input,.campos textarea{font:400 15px/1.4 var(--f-texto);padding:11px 14px;border:1px solid #13244A33;border-radius:12px;background:var(--branco);color:var(--marinho);width:100%}
+.campos textarea{resize:vertical;min-height:86px}
+.campos input::placeholder,.campos textarea::placeholder{color:#13244A8C}
+.campos input:focus,.campos textarea:focus{outline:3px solid var(--ceu);outline-offset:1px}
+.orcamento .btn{margin-top:14px}
+.gotcha{display:none!important}
+.form-ok{font:italic 400 28px/1.3 var(--f-titulo);color:var(--marinho);padding:30px 0;text-align:center}
+.form-erro{margin-top:16px;font-size:14px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+
+/* perguntas frequentes */
+.perguntas{background:var(--branco);padding:72px 0}
+.perguntas h2{margin:10px 0 32px}
+.duvidas{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.duvidas article{border-top:3px solid var(--ceu);padding-top:16px}
+.duvidas h3{font:italic 400 22px/1.2 var(--f-titulo);color:var(--marinho);margin-bottom:8px}
+.duvidas p{font-size:15px;color:var(--marinho70)}
+
+.faixa-final{padding:72px 0 80px}
+.cartao-final{display:flex;flex-direction:column;align-items:flex-start}
+.cartao-final h2{font-size:clamp(28px,3vw,38px);margin-bottom:10px}
+.agenda{color:var(--marinho70);font-size:15px;margin-bottom:20px;max-width:40ch}
+.cartao-final .botoes{gap:10px}
+.cartao-final .btn{padding:11px 16px;font-size:13px;gap:8px}
+/* fotinha redonda de perfil */
+.perfil{width:106px;height:106px;border-radius:50%;border:4px solid var(--ceu);overflow:hidden;margin-bottom:14px;background:var(--branco);box-shadow:var(--sombra)}
+.perfil img{width:100%;height:100%;object-fit:cover;transform:scale(1.45);transform-origin:48% 28%} /* zoom no rosto: scale = quanto aproxima; origin = onde fica o rosto na foto */
+.perfil.vazia{display:grid;place-items:center;border-style:dashed;border-color:#13244A80;background:repeating-linear-gradient(135deg,var(--ceu-claro) 0 6px,var(--branco) 6px 12px)}
+.perfil.vazia svg{width:26px;height:26px}
+
+.rodape{background:var(--marinho);color:var(--branco);padding:36px 0}
+.rodape .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-right:90px}
+.rodape .logo{font-size:30px;color:var(--branco)}
+.rodape small{font-size:14px;color:var(--claro)}
+
+/* WhatsApp fixo */
+.zap{position:fixed;right:16px;bottom:16px;z-index:50;width:54px;height:54px;border-radius:50%;background:var(--marinho);border:2px solid var(--ceu);display:grid;place-items:center;box-shadow:var(--sombra)}
+.zap svg{width:26px;height:26px;color:var(--ceu)}
+
+/* player grande */
+.player{position:fixed;inset:0;z-index:100;background:#13244AE8;display:flex;align-items:center;justify-content:center;padding:20px}
+.player-caixa{position:relative;height:min(88vh,860px);aspect-ratio:9/16;max-width:100%}
+.player video{width:100%;height:100%;border-radius:18px;background:#000;object-fit:contain}
+.player-fechar{position:absolute;top:-6px;right:-58px;width:46px;height:46px;border-radius:50%;border:2px solid var(--branco);background:var(--marinho);color:var(--branco);font-size:22px;line-height:1}
+.player-titulo{position:absolute;left:0;right:0;bottom:-34px;text-align:center;color:var(--branco);font:500 13px/1.2 var(--f-texto);letter-spacing:.08em;text-transform:uppercase}
+
+/* ---------- telas menores ---------- */
+@media (max-width:860px){
+  .menu nav{display:none;position:absolute;top:60px;left:0;right:0;background:var(--papel);border-bottom:var(--linha);flex-direction:column;align-items:flex-start;padding:18px var(--lado) 22px;gap:18px}
+  .menu nav.aberto{display:flex}
+  .menu-abrir{display:block}
+}
+@media (max-width:980px){
+  .capa .wrap,.sobre .wrap,.destaques .wrap,.contato-grade{grid-template-columns:1fr}
+  .contato-cola,.rotulo-contato{max-width:620px}
+  .contato-grade{gap:26px;padding:30px 28px}
+  .perfil{width:92px;height:92px}
+  .capa-foto{margin-top:20px}
+  .capa-texto{padding:0;justify-content:flex-start}
+  .capa-foto{max-width:440px}
+  .sobre-foto{max-width:480px}
+  .duvidas{grid-template-columns:repeat(2,1fr)}
+  .serv-cards{grid-template-columns:repeat(2,1fr);row-gap:34px}
+  .car{grid-template-columns:1fr;gap:44px;max-width:460px}
+  .car-palco{padding-right:16px}
+  .etapas{grid-template-columns:repeat(2,1fr);row-gap:32px}
+  .etapas li{padding:0 28px 0 0;border-left:0}
+  .etapas li:nth-child(even){padding:0 0 0 28px;border-left:1px solid #FFFFFF40}
+  .etapas li:nth-child(n+3){border-top:1px solid #FFFFFF40;padding-top:28px}
+  .depos{grid-template-columns:1fr;gap:28px}
+  .depos article{padding:0;border-left:0;border-top:1px solid #13244A40;padding-top:24px}
+  .depos article:first-child{border-top:0;padding-top:0}
+  .selo-branco{width:104px;height:104px;right:20px;top:24px}
+  .falam h2{padding-right:110px}
+  .player-fechar{right:0;top:-56px}
+}
+@media (max-width:520px){
+  .contato-grade{padding:26px 18px 20px}
+  .contato-cola .bloco{transform:translate(8px,10px)}
+  .contato-cola .sol-contato{width:56px;height:56px;right:-6px;top:-30px}
+  .orcamento{padding:16px}
+}
+@media (max-width:600px){
+  .etapas{grid-template-columns:1fr;row-gap:0}
+  .serv-cards{grid-template-columns:1fr;row-gap:30px}
+  .servicos{padding:64px 0}
+  .fotos{padding-top:64px}
+  .fotos-topo{margin-bottom:36px}
+  .fotos-sub{margin-top:64px}
+  .fotos-faixas{padding-bottom:64px}
+  .foto-card{width:150px}
+  .car-outros-rot{margin-top:30px}
+  .faixa-palavras .trilho li{font-size:20px}
+  .etapas li,.etapas li:nth-child(even){padding:0;border-left:0}
+  .etapas li+li{border-top:1px solid #FFFFFF40;padding-top:24px;margin-top:24px}
+}
+@media (max-width:520px){
+  :root{--lado:16px}
+  .logo{font-size:20px}
+  .faixa-topo{height:28px}
+  .capa{padding-bottom:56px}
+  .capa .wrap{gap:28px;padding-top:32px}
+  .capa .oi{font-size:28px}
+  .busca{font-size:14px}
+  .capa-foto{max-width:none;padding:0 22px 0 14px}
+  .polaroid{transform:rotate(-1deg)}
+  .sobre-foto .polaroid{transform:rotate(1deg)}
+  .sol{width:70px;height:70px}
+  .sol-capa{right:-18px;top:-32px}
+  .sticker-gato{left:-8px;bottom:-14px;width:72px;transform:rotate(-1deg)}
+  .cola .bloco{transform:translate(12px,12px)}
+  .anota{font-size:24px}
+  .sobre,.destaques,.galeria,.falam{padding:64px 0}
+  .faixa-escura,.perguntas{padding:56px 0}
+  .sobre-foto{padding-left:26px}
+  .sol-mini{width:56px;height:56px;right:-4px}
+  .falam h2{padding-right:96px}
+  .aspas{font-size:76px}
+  /* destaques e galeria viram carrossel que desliza pro lado */
+  .dest-cards,.grade{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 calc(var(--lado)*-1);padding:4px var(--lado) 18px;align-items:flex-start;scrollbar-width:none;max-width:none}
+  .dest-cards::-webkit-scrollbar,.grade::-webkit-scrollbar{display:none}
+  .dest-card{flex:0 0 72%;scroll-snap-align:center}
+  .grade>article{flex:0 0 58%;scroll-snap-align:center}
+  .grade .aviso{flex:0 0 80%;align-self:center}
+  .campos{grid-template-columns:1fr}
+  .duvidas{grid-template-columns:1fr;gap:22px}
+  .faixa-final{padding:40px 0}
+  .rodape .wrap{padding-right:76px}
+  .btn{padding:13px 18px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .trilho{width:auto;flex-wrap:wrap;justify-content:center}
+  .trilho ul{flex-wrap:wrap;justify-content:center;row-gap:12px}
+  .trilho ul[aria-hidden]{display:none}
+  .fotos-fila{overflow-x:auto}
+  .fotos-trilho ul[aria-hidden]{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ======== MENU ======== -->
+<header class="menu">
+  <div class="wrap">
+    <a class="logo" href="#capa" data-nome-logo></a>
+    <button class="menu-abrir" type="button" aria-expanded="false" aria-controls="menu-links">Menu</button>
+    <nav id="menu-links" aria-label="Seções">
+      <a href="#sobre">Sobre mim</a>
+      <a href="#galeria">Categorias</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#contato">Contato</a>
+      <a class="btn btn-ceu" href="#contato">Trabalhe comigo</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ======== 1. CAPA ======== -->
+<section class="capa" id="capa">
+  <div class="listras faixa-topo" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="capa-texto">
+      <div class="capa-topo">
+        <p class="rotulo oi" id="capa-oi"></p>
+        <h1 class="frase-h1" id="capa-frase"></h1>
+      </div>
+      <p class="busca">rotina prática, resultado bonito <span class="lupa" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#13244A" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></span></p>
+      <div class="botoes">
+        <a class="btn btn-ceu" href="#destaques">Ver meus melhores vídeos</a>
+        <a class="btn btn-contorno" href="#contato">Falar comigo</a>
+      </div>
+    </div>
+
+    <div class="capa-foto">
+      <div class="cola">
+        <div class="listras bloco" aria-hidden="true"></div>
+        <div class="polaroid fita"><div class="foto" id="capa-foto"></div></div>
+        <!-- sol girando devagar (uma volta a cada 40s) -->
+        <svg class="sol sol-capa" viewBox="0 0 70 70" aria-hidden="true"><g fill="none" stroke="#EDE34A" stroke-width="4" stroke-linecap="round"><path d="M35 22c7 0 12 5 12 12s-5 12-12 12-12-5-12-12c0-5 4-9 9-9s8 3 8 7-3 6-6 6"/><path d="M35 6v8M35 56v8M6 35h8M56 35h8M14 14l6 6M50 50l6 6M56 14l-6 6M14 56l6-6"/></g></svg>
+        <!-- sticker: salve midia/gato.png que ele aparece aqui -->
+        <img class="sticker-gato" src="midia/gato.png" alt="" onerror="this.remove()">
+      </div>
+      <p class="anota" aria-hidden="true">
+        <svg viewBox="0 0 64 46"><g fill="none" stroke="#13244A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M60 40 C44 42 22 34 12 12"/><path d="M6 20 L11 10 L21 15"/></g></svg>
+        <span>eu, de verdade ✶</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- faixa de palavras-chave rolando devagar (sai de DADOS.palavrasChave; some se a lista estiver vazia) -->
+<div class="faixa-marcas faixa-palavras" id="faixa-palavras" aria-label="O que eu faço" hidden></div>
+
+<!-- ======== 2. SOBRE MIM ======== -->
+<section class="sobre" id="sobre">
+  <div class="wrap">
+    <div class="sobre-foto">
+      <div class="listras barra" aria-hidden="true"></div>
+      <div class="polaroid fita-1"><div class="foto" id="sobre-foto"></div></div>
+      <svg class="sol sol-mini" viewBox="0 0 70 70" aria-hidden="true"><g fill="none" stroke="#1F8A5B" stroke-width="4" stroke-linecap="round"><path d="M35 22c7 0 12 5 12 12s-5 12-12 12-12-5-12-12c0-5 4-9 9-9s8 3 8 7-3 6-6 6"/><path d="M35 6v8M35 56v8M6 35h8M56 35h8M14 14l6 6M50 50l6 6M56 14l-6 6M14 56l6-6"/></g></svg>
+      <span class="assinatura" id="assinatura" aria-hidden="true"></span>
+    </div>
+    <div class="sobre-texto">
+      <p class="rotulo">sobre mim ✶</p>
+      <h2 class="titulo" id="sobre-titulo"></h2>
+      <div class="sobre-corpo" id="sobre-corpo"></div>
+      <p class="foco">Crio conteúdo com foco em:</p>
+      <ul class="etiquetas" id="sobre-nichos" aria-label="Nichos que eu atendo"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- faixa das marcas atendidas (rolando devagar). Some sozinha enquanto DADOS.marcas estiver vazio. -->
+<div class="faixa-marcas" id="faixa-marcas" aria-label="Marcas que já atendi" hidden></div>
+
+<!-- ======== 3. CONTEÚDOS EM DESTAQUE ======== -->
+<section class="destaques" id="destaques">
+  <div class="wrap">
+    <div class="dest-intro">
+      <p class="rotulo">destaques ✶</p>
+      <h2 class="titulo">Conteúdos em <em>destaque</em></h2>
+      <svg class="ondas" viewBox="0 0 150 20" aria-hidden="true"><path d="M3 12 Q13 2 23 12 T43 12 T63 12 T83 12 T103 12 T123 12 T143 12" stroke="#8FB8E8" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+      <p>Alguns vídeos que mostram como eu conto a história de uma marca em poucos segundos.</p>
+      <a class="btn btn-ceu" href="#contato">Quero um desses</a>
+    </div>
+    <div class="dest-cards" id="dest-cards"></div>
+  </div>
+</section>
+
+<!-- ======== 4. O QUE AS MARCAS FALAM (some sozinha enquanto não houver depoimento real) ======== -->
+<section class="falam" id="falam" hidden>
+  <svg class="selo-branco" viewBox="0 0 200 200" aria-hidden="true">
+    <defs><path id="circ-feed" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
+    <circle cx="100" cy="100" r="98" fill="#FFFFFF"/>
+    <g class="gira"><text fill="#D6247A" font-family="DM Sans, sans-serif" font-weight="700" font-size="20" letter-spacing="2"><textPath href="#circ-feed" textLength="455">FEEDBACK ✸ REAL ✸ FEEDBACK ✸ REAL ✸</textPath></text></g>
+    <text x="100" y="121" text-anchor="middle" font-size="58" fill="#1F8A5B">✶</text>
+  </svg>
+  <div class="wrap">
+    <h2 class="titulo"><span class="aspas" aria-hidden="true">“</span><span>O que as marcas <em>falam</em></span></h2>
+    <div class="depos" id="depos"></div>
+    <div class="atendidas" id="atendidas-bloco" hidden>
+      <p>Marcas que já atendi</p>
+      <ul id="atendidas"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ======== 5. GALERIA UGC ======== -->
+<section class="galeria" id="galeria">
+  <div class="wrap">
+    <div class="galeria-topo">
+      <p class="rotulo">categorias ✶</p>
+      <h2 class="titulo">Trabalhos <em>por nicho</em></h2>
+      <p class="sub">Clique em um nicho para ver os trabalhos da categoria.</p>
+      <div class="abas" role="tablist" aria-label="Nichos" id="abas"></div>
+    </div>
+    <div class="grade" role="tabpanel" id="grade" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ======== CARROSSÉIS & FOTOS (sai de DADOS.carrosseis e DADOS.fotosUgc) ======== -->
+<section class="fotos" id="fotos">
+  <div class="wrap">
+    <div class="fotos-topo">
+      <div>
+        <h2 class="titulo">Carrosséis <em>&amp; fotos</em></h2>
+      </div>
+      <p class="sub">Além dos vídeos: carrosséis pro feed e fotos<br>de produto e lifestyle prontas pra anúncio.</p>
+    </div>
+
+    <div class="car" id="car">
+      <div class="car-palco">
+        <div class="car-moldura">
+          <div class="car-slide" id="car-slide" role="button" tabindex="0" aria-label="Ver foto grande"></div>
+          <span class="car-conta" id="car-conta">1/1</span>
+        </div>
+        <div class="car-ctrl">
+          <button class="car-seta" id="car-antes" type="button" aria-label="Slide anterior">‹</button>
+          <div class="car-pontos" id="car-pontos" aria-hidden="true"></div>
+          <button class="car-seta car-seta-cheia" id="car-depois" type="button" aria-label="Próximo slide">›</button>
+        </div>
+      </div>
+      <div class="car-info">
+        <p class="car-tag" id="car-tag"></p>
+        <h3 class="car-titulo" id="car-titulo"></h3>
+        <a class="btn btn-preto" data-zap target="_blank" rel="noopener">Quero um orçamento</a>
+        <p class="car-outros-rot" id="car-outros-rot">Outros carrosséis</p>
+        <div class="car-outros" id="car-outros"></div>
+      </div>
+    </div>
+
+    <h3 class="fotos-sub" id="fotos-sub"><span aria-hidden="true">✶</span> Fotos <em>UGC</em></h3>
+  </div>
+  <div class="fotos-faixas" id="fotos-faixas"></div>
+</section>
+
+<!-- ======== SERVIÇOS (cards saem de DADOS.servicos; some se a lista estiver vazia) ======== -->
+<section class="servicos" id="servicos">
+  <div class="wrap">
+    <p class="rotulo">serviços ✶</p>
+    <h2 class="titulo">Como podemos <em>trabalhar juntos?</em></h2>
+    <p class="sub">Cada formato tem um objetivo: anunciar, vender ou construir marca. Me conta o seu que eu monto o formato certo pra você.</p>
+    <div class="serv-cards" id="serv-cards"></div>
+    <div class="serv-acao"><a class="btn btn-preto" data-zap target="_blank" rel="noopener">Quero um orçamento</a></div>
+  </div>
+</section>
+
+<!-- ======== 6. COMO EU TRABALHO ======== -->
+<section class="faixa-escura" id="como">
+  <div class="wrap">
+    <p class="rotulo">como eu trabalho ✶</p>
+    <h2 class="titulo">Como eu trabalho <em>com as marcas</em></h2>
+    <p class="sub">da primeira ideia ao vídeo pronto</p>
+    <ol class="etapas" id="etapas"></ol>
+  </div>
+</section>
+
+<!-- ======== 7. PERGUNTAS FREQUENTES ======== -->
+<section class="perguntas" id="perguntas">
+  <div class="wrap">
+    <p class="rotulo">perguntas frequentes ✶</p>
+    <h2 class="titulo">Ficou alguma <em>dúvida?</em></h2>
+    <div class="duvidas" id="duvidas"></div>
+  </div>
+</section>
+
+<!-- ======== 8. CONTATO (faixa final): texto e botões à esquerda, formulário à direita ======== -->
+<section class="faixa-final" id="contato">
+  <div class="wrap">
+    <p class="rotulo rotulo-contato">contato ✶</p>
+    <div class="contato-cola cola">
+      <div class="listras bloco" aria-hidden="true"></div>
+      <svg class="sol sol-contato" viewBox="0 0 70 70" aria-hidden="true"><g fill="none" stroke="#EDE34A" stroke-width="4" stroke-linecap="round"><path d="M35 22c7 0 12 5 12 12s-5 12-12 12-12-5-12-12c0-5 4-9 9-9s8 3 8 7-3 6-6 6"/><path d="M35 6v8M35 56v8M6 35h8M56 35h8M14 14l6 6M50 50l6 6M56 14l-6 6M14 56l6-6"/></g></svg>
+    <div class="contato-grade fita">
+      <div class="cartao-final">
+        <div class="perfil" id="foto-perfil"></div>
+        <h2 class="titulo">Bora criar <em>juntos?</em></h2>
+        <p class="agenda" id="agenda"></p>
+        <div class="botoes">
+          <a class="btn btn-ceu" data-zap target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn btn-contorno" id="btn-email">E-mail</a>
+          <a class="btn btn-contorno" id="btn-insta" target="_blank" rel="noopener">Instagram</a>
+        </div>
+        <p class="email-copiado" id="email-copiado" role="status" hidden></p>
+      </div>
+      <div class="orcamento" id="orcamento">
+        <form id="form-orcamento" novalidate aria-label="Pedir orçamento">
+          <div class="campos">
+            <label><span class="so-leitor">Seu nome</span><input name="nome" required autocomplete="name" placeholder="Seu nome"></label>
+            <label><span class="so-leitor">E-mail</span><input name="email" type="email" required autocomplete="email" placeholder="seu@email.com"></label>
+            <label class="largo"><span class="so-leitor">Marca / empresa</span><input name="empresa" required autocomplete="organization" placeholder="Marca / empresa"></label>
+            <label class="largo"><span class="so-leitor">O que você precisa?</span><textarea name="mensagem" required rows="3" placeholder="O que você precisa? Formato, prazo, quantidade..."></textarea></label>
+          </div>
+          <input class="gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn btn-preto" type="submit">Enviar pedido</button>
+          <div class="form-erro" id="form-erro" hidden>
+            <p>Não consegui enviar agora. Me chama direto no WhatsApp:</p>
+            <a class="btn btn-ceu" data-zap target="_blank" rel="noopener">Chamar no WhatsApp</a>
+          </div>
+        </form>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <span class="logo" data-nome-logo></span>
+    <small>UGC creator · São Paulo</small>
+  </div>
+</footer>
+
+<!-- botão fixo de WhatsApp -->
+<a class="zap" data-zap target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.5-.4Z"/></svg>
+</a>
+
+<!-- player grande -->
+<div class="player" id="player" hidden role="dialog" aria-modal="true" aria-label="Vídeo">
+  <div class="player-caixa">
+    <video controls playsinline></video>
+    <button class="player-fechar" type="button" aria-label="Fechar vídeo">✕</button>
+    <p class="player-titulo"></p>
+  </div>
+</div>
+
+<!-- foto grande (carrosséis e fotos UGC) -->
+<div class="player zoom" id="zoom" hidden role="dialog" aria-modal="true" aria-label="Foto">
+  <div class="zoom-caixa">
+    <img alt="">
+    <button class="player-fechar" type="button" aria-label="Fechar foto">✕</button>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   MONTAGEM DA PÁGINA
+   Você não precisa mexer aqui. Pra trocar textos, fotos e vídeos,
+   desça até o objeto DADOS, no fim do arquivo.
+   ===================================================================== */
+document.addEventListener('DOMContentLoaded', montar);
+
+var reduzMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var temMouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+var ICONES = {
+  foto:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg>',
+  video:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>',
+  texto:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>'
+};
+
+function h(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]; }); }
+function el(tag, cls, html){ var e = document.createElement(tag); if(cls) e.className = cls; if(html != null) e.innerHTML = html; return e; }
+function $(id){ return document.getElementById(id); }
+function cheio(s){ return String(s == null ? '' : s).trim() !== ''; }
+// caminho de arquivo local com espaço/acento funcionando em qualquer lugar
+function caminho(p){ return /^https?:\/\//i.test(p) ? p : encodeURI(p); }
+// "Beleza e autocuidado" -> "beleza-e-autocuidado"
+// nome de categoria nos botões: "Casa e decor" -> "Casa & decor" (as pastas continuam com o nome original)
+function comE(s){ return String(s || '').replace(/ e /gi, ' & '); }
+function slug(s){ return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); }
+
+function lacuna(icone, dica, arquivo){
+  var d = el('div','lacuna');
+  d.innerHTML = ICONES[icone] + '<p>' + h(dica) + '</p>' + (arquivo ? '<code>' + h(arquivo) + '</code>' : '');
+  return d;
+}
+function mini(dica){ return '<span class="lac-mini">' + h(dica) + '</span>'; }
+
+function linkZap(){
+  if (cheio(DADOS.whatsapp)) {
+    var primeiro = DADOS.nome.split(' ')[0];
+    var msg = 'Oi, ' + primeiro + '! Vi seu portfólio e quero conversar sobre vídeos pra minha marca.';
+    return 'https://wa.me/' + DADOS.whatsapp.replace(/\D/g,'') + '?text=' + encodeURIComponent(msg);
+  }
+  return 'mailto:' + DADOS.email + '?subject=' + encodeURIComponent('Vídeos UGC pra minha marca');
+}
+
+function foto(alvo, src, alt, dica){
+  var box = $(alvo);
+  var poe = function(){ box.innerHTML = ''; box.appendChild(lacuna('foto', dica, src || '')); };
+  if (!cheio(src)) return poe();
+  var img = new Image();
+  img.alt = alt; img.loading = alvo === 'capa-foto' ? 'eager' : 'lazy';
+  img.onerror = poe;
+  img.src = caminho(src);
+  box.appendChild(img);
+}
+
+/* ---------- vídeos ---------- */
+var VIDEOS_LINK_SOCIAL = /instagram\.com|tiktok\.com|drive\.google|youtu/i;
+
+function blocoVideo(item, o){
+  var box = el('div','vbox');
+  var cam = String(item.video || '').trim();
+  var vazio = function(dica){
+    box.innerHTML = ''; box.classList.add('vazio');
+    box.removeAttribute('tabindex'); box.removeAttribute('role'); box.removeAttribute('aria-label');
+    box.appendChild(lacuna('video', dica || o.dica, o.arquivo));
+  };
+  if (!cam){ vazio(); return box; }
+  if (/^https?:\/\//i.test(cam) && VIDEOS_LINK_SOCIAL.test(cam)){
+    console.warn('Esse link não toca na página. Baixe o .mp4 e salve em: ' + o.arquivo, cam);
+    vazio('Link de rede social não toca aqui. Baixe o .mp4 e salve neste caminho:');
+    return box;
+  }
+  var v = document.createElement('video');
+  v.muted = true; v.setAttribute('muted','');
+  v.playsInline = true; v.setAttribute('playsinline','');
+  v.loop = true; v.setAttribute('loop','');
+  v.preload = 'metadata';
+  if (o.auto){ v.autoplay = true; v.setAttribute('autoplay',''); }
+  if (cheio(item.capa)) v.poster = caminho(item.capa);
+  v.addEventListener('error', function(){ vazio(); });
+  v.src = caminho(cam) + '#t=0.1';
+  box.appendChild(v);
+  if (cheio(item.res)) box.appendChild(el('span','res', h(item.res)));
+  box.appendChild(el('span','play','▶'));
+  box.tabIndex = 0;
+  box.setAttribute('role','button');
+  box.setAttribute('aria-label','Assistir: ' + (item.titulo || 'vídeo'));
+
+  var abre = function(){ if (!box.classList.contains('vazio')) abrirPlayer(item); };
+  box.addEventListener('click', abre);
+  box.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); abre(); } });
+
+  if (o.auto){
+    // toca sozinho, sem som, enquanto estiver na tela
+    if ('IntersectionObserver' in window){
+      new IntersectionObserver(function(ents){
+        ents.forEach(function(en){ if (en.isIntersecting && $('player').hidden) tocar(v); else v.pause(); });
+      }, {threshold:.35}).observe(box);
+    } else tocar(v);
+  } else if (temMouse){
+    // no computador: toca sem som ao passar o mouse e pausa ao tirar
+    box.addEventListener('mouseenter', function(){ tocar(v); });
+    box.addEventListener('mouseleave', function(){ v.pause(); });
+  }
+  return box;
+}
+function tocar(v){ var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+
+/* ---------- player grande ---------- */
+var focoAntes = null;
+function abrirPlayer(item){
+  var pl = $('player'), v = pl.querySelector('video');
+  document.querySelectorAll('.vbox video').forEach(function(x){ x.pause(); });
+  focoAntes = document.activeElement;
+  pl.querySelector('.player-titulo').textContent = item.titulo || '';
+  v.src = caminho(item.video);
+  v.muted = false;
+  pl.hidden = false;
+  document.body.style.overflow = 'hidden';
+  tocar(v);
+  pl.querySelector('.player-fechar').focus();
+  medirVideo(item);
+}
+function fecharPlayer(){
+  var pl = $('player'), v = pl.querySelector('video');
+  if (pl.hidden) return;
+  v.pause(); v.removeAttribute('src'); v.load();
+  pl.hidden = true;
+  document.body.style.overflow = '';
+  if (focoAntes) focoAntes.focus();
+}
+
+/* ---------- métricas (Umami): só acessos e vídeos mais vistos ---------- */
+function ligarUmami(){
+  if (!cheio(DADOS.umami)) return;
+  var s = document.createElement('script');
+  s.src = 'https://cloud.umami.is/script.js';
+  s.defer = true;
+  s.setAttribute('data-website-id', DADOS.umami.trim());
+  document.head.appendChild(s);
+}
+function medirVideo(item){
+  try {
+    if (!window.umami || typeof window.umami.track !== 'function') return;
+    var nome = item.titulo || String(item.video).split('/').pop().replace(/\.mp4$/i,'');
+    var ev = ('video-' + slug(nome)).slice(0, 50).replace(/-+$/,'');
+    window.umami.track(ev);
+  } catch(e){}
+}
+
+function copiar(txt){
+  try {
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(txt).catch(function(){}); return; }
+    var t = document.createElement('textarea'); t.value = txt; t.setAttribute('readonly','');
+    t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select();
+    document.execCommand('copy'); t.remove();
+  } catch(e){}
+}
+function rolarPara(id){ $(id).scrollIntoView({behavior: reduzMovimento ? 'auto' : 'smooth'}); }
+
+/* ---------- carrosséis & fotos UGC ---------- */
+// slides de um carrossel: arquivos 1.jpg, 2.jpg... dentro da pasta dele
+function slidesDe(c){
+  var n = Math.max(1, parseInt(c.slides, 10) || 1), lista = [];
+  var ext = cheio(c.extensao) ? c.extensao.replace(/^\./,'') : 'jpg';
+  for (var i = 1; i <= n; i++) lista.push(String(c.pasta).replace(/\/+$/,'') + '/' + i + '.' + ext);
+  return lista;
+}
+function nomeCarrossel(c, i){ return cheio(c.titulo) ? c.titulo : 'Carrossel ' + (i + 1); }
+
+function abrirFoto(src, alt){
+  var z = $('zoom'), im = z.querySelector('img');
+  focoAntes = document.activeElement;
+  im.src = caminho(src); im.alt = alt || '';
+  z.hidden = false; document.body.style.overflow = 'hidden';
+  z.querySelector('.player-fechar').focus();
+}
+function fecharFoto(){
+  var z = $('zoom');
+  if (z.hidden) return;
+  z.hidden = true; document.body.style.overflow = '';
+  if (focoAntes) focoAntes.focus();
+}
+
+function montarFotos(){
+  var D = DADOS, cars = (D.carrosseis || []).filter(function(c){ return cheio(c.pasta); });
+  var fotos = (D.fotosUgc || []).filter(cheio);
+  if (!cars.length && !fotos.length){ $('fotos').hidden = true; return; }
+
+  // --- carrossel ---
+  if (!cars.length) $('car').hidden = true;
+  else {
+    var atual = 0, slide = 0, lista = [];
+    var palco = $('car-slide');
+    var mostrar = function(){
+      var c = cars[atual], src = lista[slide];
+      palco.innerHTML = ''; palco.classList.remove('vazio');
+      var im = new Image();
+      im.alt = nomeCarrossel(c, atual) + ', slide ' + (slide + 1);
+      im.onerror = function(){
+        palco.innerHTML = ''; palco.classList.add('vazio');
+        palco.appendChild(lacuna('foto', 'Salve o slide ' + (slide + 1) + ' deste carrossel em:', src));
+      };
+      im.src = caminho(src);
+      palco.appendChild(im);
+      $('car-conta').textContent = (slide + 1) + '/' + lista.length;
+      $('car-antes').disabled = slide === 0;
+      $('car-depois').disabled = slide === lista.length - 1;
+      $('car-pontos').innerHTML = lista.map(function(_, i){ return '<i' + (i === slide ? ' class="ativo"' : '') + '></i>'; }).join('');
+    };
+    var escolher = function(i){
+      atual = i; slide = 0; lista = slidesDe(cars[i]);
+      var c = cars[i];
+      $('car-tag').textContent = [comE(c.nicho), lista.length + (lista.length > 1 ? ' slides' : ' slide')].filter(cheio).join(' · ');
+      $('car-titulo').textContent = nomeCarrossel(c, i);
+      $('car-outros').querySelectorAll('.car-mini').forEach(function(b, j){ b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+      mostrar();
+    };
+    var ir = function(d){ var n = slide + d; if (n >= 0 && n < lista.length){ slide = n; mostrar(); } };
+
+    // miniaturas dos carrosséis (a capa é o slide 1)
+    $('car-outros').innerHTML = '';
+    cars.forEach(function(c, i){
+      var b = el('button', 'car-mini');
+      b.type = 'button'; b.setAttribute('aria-label', 'Ver ' + nomeCarrossel(c, i));
+      var im = new Image(); im.alt = ''; im.loading = 'lazy';
+      im.onerror = function(){ im.remove(); };
+      im.src = caminho(slidesDe(c)[0]);
+      b.appendChild(im); b.appendChild(el('span', '', String(i + 1)));
+      b.addEventListener('click', function(){ escolher(i); });
+      $('car-outros').appendChild(b);
+    });
+    if (cars.length < 2){ $('car-outros').hidden = true; $('car-outros-rot').hidden = true; }
+
+    $('car-antes').addEventListener('click', function(){ ir(-1); });
+    $('car-depois').addEventListener('click', function(){ ir(1); });
+    var abreSlide = function(){ if (!palco.classList.contains('vazio')) abrirFoto(lista[slide], palco.querySelector('img').alt); };
+    palco.addEventListener('click', abreSlide);
+    palco.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); abreSlide(); }
+      if (e.key === 'ArrowRight') ir(1);
+      if (e.key === 'ArrowLeft') ir(-1);
+    });
+    // no celular: arrastar o dedo pro lado troca o slide
+    var x0 = null;
+    palco.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, {passive:true});
+    palco.addEventListener('touchend', function(e){
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) ir(dx < 0 ? 1 : -1);
+    });
+    escolher(0);
+  }
+
+  // --- fotos UGC: duas fileiras rolando em sentidos opostos ---
+  if (!fotos.length){ $('fotos-sub').hidden = true; $('fotos-faixas').hidden = true; return; }
+  var metade = fotos.length > 5 ? Math.ceil(fotos.length / 2) : fotos.length;
+  var filas = [fotos.slice(0, metade), fotos.slice(metade)].filter(function(f){ return f.length; });
+  var contador = 0;
+  filas.forEach(function(fila, k){
+    var itens = fila.map(function(src){
+      contador++;
+      var num = (contador < 10 ? '0' : '') + contador;
+      return '<li><button class="foto-card" type="button" data-src="' + h(src) + '" aria-label="Ver foto ' + num + '">' +
+        '<b>Fotos UGC</b><span class="fq"><img alt="Foto UGC ' + num + '" loading="lazy" src="' + h(caminho(src)) + '"></span><small>✶ ' + num + '</small></button></li>';
+    }).join('');
+    // repete a lista até encher a tela, pra rolagem não ter buraco
+    var vezes = Math.max(1, Math.ceil(10 / fila.length)), bloco = '';
+    for (var r = 0; r < vezes; r++) bloco += itens;
+    var div = el('div', 'fotos-fila' + (k % 2 ? ' volta' : ''));
+    div.innerHTML = '<div class="fotos-trilho"><ul>' + bloco + '</ul><ul aria-hidden="true">' + bloco.replace(/<button /g, '<button tabindex="-1" ') + '</ul></div>';
+    $('fotos-faixas').appendChild(div);
+  });
+  $('fotos-faixas').querySelectorAll('.foto-card').forEach(function(b){
+    var im = b.querySelector('img'), fq = b.querySelector('.fq');
+    var falhou = function(){ fq.innerHTML = '<span class="vazia">' + h(b.dataset.src) + '</span>'; b.disabled = true; b.style.cursor = 'default'; };
+    if (im.complete && im.naturalWidth === 0 && im.src) falhou();
+    im.addEventListener('error', falhou);
+    im.addEventListener('load', function(){ fq.classList.add('tem'); });
+    b.addEventListener('click', function(){ abrirFoto(b.dataset.src, im.alt); });
+  });
+}
+
+/* ---------- monta tudo a partir de DADOS ---------- */
+function montar(){
+  var D = DADOS;
+  ligarUmami();
+
+  // nome no menu e no rodapé
+  document.querySelectorAll('[data-nome-logo]').forEach(function(a){ a.innerHTML = h(D.nome) + ' <span aria-hidden="true">✶</span>'; });
+  // todos os botões de WhatsApp
+  document.querySelectorAll('[data-zap]').forEach(function(a){
+    a.href = linkZap();
+    if (!cheio(D.whatsapp) && a.textContent.trim()) a.textContent = 'Mandar e-mail';
+  });
+  var insta = $('btn-insta');
+  if (cheio(D.instagram)) insta.href = 'https://instagram.com/' + D.instagram.replace(/^@/,'');
+  else insta.remove();
+  var mail = $('btn-email');
+  if (cheio(D.email)) {
+    var end = D.email.trim();
+    mail.href = 'mailto:' + end + '?subject=' + encodeURIComponent('Vídeos UGC pra minha marca');
+    // nem todo computador tem um app de e-mail configurado: copia o endereço e avisa na tela
+    mail.addEventListener('click', function(){
+      copiar(end);
+      var av = $('email-copiado');
+      av.innerHTML = 'Copiei meu e-mail pra você: <b>' + h(end) + '</b>';
+      av.hidden = false;
+    });
+  }
+  else mail.remove();
+
+  // menu do celular
+  var bt = document.querySelector('.menu-abrir'), nav = $('menu-links');
+  bt.addEventListener('click', function(){ var ab = nav.classList.toggle('aberto'); bt.setAttribute('aria-expanded', ab); bt.textContent = ab ? 'Fechar' : 'Menu'; });
+  nav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ nav.classList.remove('aberto'); bt.setAttribute('aria-expanded', false); bt.textContent = 'Menu'; }); });
+
+  // CAPA: "oi, eu sou a ..." + frase em 2 linhas, dividida na vírgula
+  $('capa-oi').textContent = 'oi, eu sou a ' + D.nome.split(' ')[0] + ' ✶';
+  var fr = String(D.frase).trim(), corte = fr.indexOf(',');
+  var parte1 = corte > -1 ? fr.slice(0, corte + 1) : fr;
+  var parte2 = corte > -1 ? fr.slice(corte + 1).trim() : '';
+  $('capa-frase').innerHTML = '<span>' + h(parte1) + '</span>' + (parte2 ? '<em>' + h(parte2) + '</em>' : '');
+  // etiquetas de nichos: clicar leva pra galeria já no nicho
+  foto('capa-foto', D.fotoCapa, 'Foto de ' + D.nome, 'Retrato com rosto, luz natural e ambiente real. Sem selfie: a capa mostra o seu nível.');
+
+  // SOBRE
+  foto('sobre-foto', D.fotoSobre, D.nome + ' no dia a dia', 'Você no dia a dia: gravando, editando ou na sua rotina. Luz natural.');
+  var corpo = $('sobre-corpo');
+  if (D.sobreTexto.length) corpo.innerHTML = D.sobreTexto.map(function(t){ return '<p>' + h(t) + '</p>'; }).join('');
+  else corpo.appendChild(lacuna('texto', 'Escreva 3 ou 4 frases em primeira pessoa: quem você é, onde mora, sua rotina e por que as marcas combinam com você.', 'DADOS.sobreTexto'));
+  $('assinatura').textContent = D.nome.split(' ')[0];
+  $('sobre-titulo').innerHTML = 'Oie, eu sou a <em>' + h(D.nome.split(' ')[0]) + '</em>';
+  // etiquetas de nichos: clicar leva pros trabalhos daquele nicho
+  $('sobre-nichos').innerHTML = '';
+  D.nichos.forEach(function(n, i){
+    var li = el('li'), b = el('button','etiqueta', h(comE(n.nome).toLowerCase()));
+    b.type = 'button';
+    b.addEventListener('click', function(){ abrirNicho(i); rolarPara('galeria'); });
+    li.appendChild(b); $('sobre-nichos').appendChild(li);
+    if (i === Math.ceil(D.nichos.length / 2) - 1 && D.nichos.length > 3){
+      var q = el('li','quebra'); q.setAttribute('aria-hidden','true'); $('sobre-nichos').appendChild(q);
+    }
+  });
+
+  // FAIXA DE PALAVRAS-CHAVE (a lista aparece duas vezes para a rolagem não ter emenda)
+  if (D.palavrasChave && D.palavrasChave.length){
+    var pals = D.palavrasChave.map(function(p){ return '<li>' + h(p) + '</li>'; }).join('');
+    $('faixa-palavras').innerHTML = '<div class="trilho"><ul>' + pals + '</ul><ul aria-hidden="true">' + pals + '</ul></div>';
+    $('faixa-palavras').hidden = false;
+  }
+
+  // CARROSSÉIS & FOTOS
+  montarFotos();
+
+  // SERVIÇOS
+  if (D.servicos && D.servicos.length){
+    $('serv-cards').innerHTML = D.servicos.map(function(s){
+      return '<article class="serv-card' + (s.destaque ? ' destaque' : '') + '">' +
+        (s.destaque ? '<span class="serv-selo">recorrente ✶</span>' : '') +
+        '<span class="serv-obj">' + h(s.objetivo) + '</span><h3>' + h(s.titulo) + '</h3><p>' + h(s.texto) + '</p></article>';
+    }).join('');
+  } else $('servicos').hidden = true;
+
+  // FAIXA DE MARCAS e LISTA "Marcas que já atendi": só aparecem com DADOS.marcas preenchido
+  if (D.marcas.length){
+    var itens = D.marcas.map(function(m){
+      return typeof m === 'string' ? '<li>' + h(m) + '</li>' : '<li><img src="' + h(caminho(m.logo)) + '" alt="' + h(m.nome) + '"></li>';
+    }).join('');
+    $('faixa-marcas').innerHTML = '<div class="trilho"><ul>' + itens + '</ul><ul aria-hidden="true">' + itens + '</ul></div>';
+    $('faixa-marcas').hidden = false;
+    $('atendidas').innerHTML = D.marcas.map(function(m){ return '<li>' + h(typeof m === 'string' ? m : m.nome) + '</li>'; }).join('');
+    $('atendidas-bloco').hidden = false;
+  }
+
+  // CONTEÚDOS EM DESTAQUE: 3 do mesmo tamanho, nenhum toca sozinho
+  var dc = $('dest-cards');
+  D.destaques.slice(0,3).forEach(function(d, i){
+    var card = el('article','dest-card');
+    card.appendChild(blocoVideo(d, { auto: false, dica: 'Os melhores na frente, não os mais recentes.', arquivo: 'midia/destaques/' + (i+1) + '.mp4' }));
+    var meta = [d.nicho, d.formato].filter(cheio).map(h).join(' · ');
+    card.appendChild(el('div','legenda',
+      '<strong>' + (cheio(d.titulo) ? h(d.titulo) : mini('título curto')) + '</strong>' +
+      '<small>' + (meta || mini('nicho · formato')) + '</small>'));
+    dc.appendChild(card);
+  });
+
+  // O QUE AS MARCAS FALAM: só aparece com depoimento real (texto ou print)
+  var reais = D.elogios.filter(function(e){ return cheio(e.texto) || cheio(e.print); });
+  if (reais.length){
+    $('depos').innerHTML = '';
+    reais.slice(0,3).forEach(function(e){
+      var a = el('article');
+      if (cheio(e.texto)) a.appendChild(el('blockquote', null, h(e.texto)));
+      if (cheio(e.print)){ var im = new Image(); im.src = caminho(e.print); im.alt = 'Print do feedback de ' + (e.marca || 'marca'); im.loading = 'lazy'; a.appendChild(im); }
+      if (cheio(e.marca)) a.appendChild(el('span','marca-tag', h(e.marca)));
+      if (cheio(e.detalhe)) a.appendChild(el('small', null, h(e.detalhe)));
+      $('depos').appendChild(a);
+    });
+    $('falam').hidden = false;
+  }
+
+  // GALERIA UGC
+  var abas = $('abas');
+  D.nichos.forEach(function(n, i){
+    var b = el('button','aba', h(comE(n.nome)));
+    b.type = 'button'; b.setAttribute('role','tab'); b.id = 'aba-' + slug(n.nome);
+    b.setAttribute('aria-controls','grade');
+    b.addEventListener('click', function(){ abrirNicho(i); });
+    abas.appendChild(b);
+  });
+  abas.addEventListener('keydown', function(e){
+    var bs = [].slice.call(abas.children), at = bs.indexOf(document.activeElement);
+    if (at < 0) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
+      var nx = (at + (e.key === 'ArrowRight' ? 1 : -1) + bs.length) % bs.length;
+      bs[nx].focus(); abrirNicho(nx);
+    }
+  });
+  var pedido = slug(new URLSearchParams(location.search).get('c'));
+  var inicial = 0;
+  D.nichos.forEach(function(n, i){ if (pedido && slug(n.nome) === pedido) inicial = i; });
+  abrirNicho(inicial);
+  if (pedido && D.nichos.some(function(n){ return slug(n.nome) === pedido; })){
+    setTimeout(function(){ rolarPara('galeria'); }, 250);
+  }
+
+  // COMO EU TRABALHO
+  $('etapas').innerHTML = D.etapas.map(function(e, i){
+    return '<li><span class="num" aria-hidden="true">' + (i < 9 ? '0' : '') + (i+1) + '</span><h3>' + h(e.nome) + '</h3>' +
+      '<span class="chamada">' + h(e.chamada) + '</span><p>' + h(e.texto) + '</p></li>';
+  }).join('');
+
+  // CONTATO: o formulário sempre aparece. Sem Google Forms (nem Formspree), o envio abre o WhatsApp com o pedido já escrito.
+  ligarFormulario();
+
+  // PERGUNTAS FREQUENTES
+  $('duvidas').innerHTML = D.duvidas.map(function(q){
+    return '<article><h3>' + h(q.pergunta) + '</h3><p>' + (cheio(q.resposta) ? h(q.resposta) : mini(q.dica)) + '</p></article>';
+  }).join('');
+
+  // FAIXA FINAL: fotinha redonda (tenta perfil.jpg; se não tiver, usa a foto da capa; sem nenhuma, fica listrada)
+  var pf = $('foto-perfil'), fontes = [D.fotoPerfil, D.fotoCapa].filter(cheio);
+  var tentaFoto = function(){
+    if (!fontes.length){ pf.classList.add('vazia'); pf.title = 'Salve sua foto de perfil em ' + (D.fotoPerfil || 'midia/perfil.jpg'); pf.innerHTML = ICONES.foto; return; }
+    var im = new Image(); im.alt = 'Foto de ' + D.nome; im.loading = 'lazy';
+    im.onerror = function(){ im.remove(); tentaFoto(); };
+    im.src = caminho(fontes.shift()); pf.appendChild(im);
+  };
+  tentaFoto();
+  $('agenda').textContent = D.agenda;
+
+  // player: fecha no X, clicando fora ou com Esc
+  var pl = $('player');
+  pl.querySelector('.player-fechar').addEventListener('click', fecharPlayer);
+  pl.addEventListener('click', function(e){ if (e.target === pl) fecharPlayer(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ fecharPlayer(); fecharFoto(); } });
+  var zm = $('zoom');
+  zm.querySelector('.player-fechar').addEventListener('click', fecharFoto);
+  zm.addEventListener('click', function(e){ if (e.target === zm) fecharFoto(); });
+}
+
+function abrirNicho(i){
+  var n = DADOS.nichos[i], g = $('grade');
+  [].forEach.call($('abas').children, function(b, j){ b.setAttribute('aria-selected', j === i); b.tabIndex = j === i ? 0 : -1; });
+  g.setAttribute('aria-labelledby','aba-' + slug(n.nome));
+  g.querySelectorAll('video').forEach(function(v){ v.pause(); });
+  g.innerHTML = '';
+  var pasta = 'midia/nichos/' + slug(n.nome) + '/';
+  n.videos.forEach(function(v, k){
+    var card = el('article');
+    card.appendChild(blocoVideo(v, { auto:false, dica:'Vídeo de ' + n.nome.toLowerCase() + ' em 9:16 (.mp4).', arquivo: v.video || (pasta + (k+1) + '.mp4') }));
+    card.appendChild(el('div','legenda',
+      '<strong>' + (cheio(v.titulo) ? h(v.titulo) : mini('título curto')) + '</strong>' +
+      '<small>' + (cheio(v.formato) ? h(v.formato) : mini('formato')) + '</small>'));
+    g.appendChild(card);
+  });
+  if (n.videos.length < 3) g.appendChild(el('p','aviso','mínimo 3 vídeos: com menos, tire o nicho'));
+}
+
+/* Lê o link de pré-preenchimento do Google Forms e descobre o código (entry.xxx) de cada campo.
+   No Forms, em "Pré-preencher formulário", escreva nome, email, empresa e mensagem nos campos correspondentes. */
+function lerGoogleForm(link){
+  try {
+    var u = new URL(String(link).trim());
+    if (!/docs\.google\.com$/.test(u.hostname) || !/\/forms\//.test(u.pathname)) return null;
+    var mapa = {};
+    u.searchParams.forEach(function(valor, chave){
+      if (/^entry\.\d+$/.test(chave)) mapa[slug(valor).replace(/-/g,'')] = chave;
+    });
+    if (!mapa.nome || !mapa.email || !mapa.empresa || !mapa.mensagem){
+      console.warn('Link do Google Forms incompleto: preencha nome, email, empresa e mensagem no pré-preenchimento.', mapa);
+      return null;
+    }
+    return { acao: u.origin + u.pathname.replace(/\/(viewform|prefill|edit)$/, '') + '/formResponse', campos: mapa };
+  } catch(e){ return null; }
+}
+
+function ligarFormulario(){
+  var f = $('form-orcamento'), erro = $('form-erro'), bt = f.querySelector('button[type=submit]');
+  var gf = cheio(DADOS.googleForm) ? lerGoogleForm(DADOS.googleForm) : null;
+  var deuCerto = function(){ f.replaceWith(el('p','form-ok','Recebi! Te chamo em breve.')); };
+  var deuErro = function(){ erro.hidden = false; bt.disabled = false; bt.textContent = 'Enviar pedido'; };
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!f.reportValidity()) return;
+    bt.disabled = true; bt.textContent = 'Enviando...';
+    erro.hidden = true;
+    // robô preencheu o campo escondido: finge que enviou e não manda nada
+    if (cheio(f.elements._gotcha.value)) return deuCerto();
+    if (!gf && !cheio(DADOS.formspree)){
+      // ainda sem Google Forms: manda o pedido pelo WhatsApp, já escrito
+      var txt = 'Oi, Luísa! Vi seu portfólio e quero conversar sobre vídeos pra minha marca.\n\n' +
+        'Nome: ' + f.elements.nome.value + '\nE-mail: ' + f.elements.email.value +
+        '\nMarca: ' + f.elements.empresa.value + '\nO que preciso: ' + f.elements.mensagem.value;
+      window.open('https://wa.me/' + String(DADOS.whatsapp).replace(/\D/g,'') + '?text=' + encodeURIComponent(txt), '_blank', 'noopener');
+      bt.disabled = false; bt.textContent = 'Enviar pedido';
+      return;
+    }
+    if (gf){
+      // Google Forms: as respostas vão pra planilha do Forms (o Google não confirma o envio, então não há como saber se falhou do lado dele)
+      var corpo = new URLSearchParams();
+      Object.keys(gf.campos).forEach(function(nome){ if (f.elements[nome]) corpo.append(gf.campos[nome], f.elements[nome].value); });
+      fetch(gf.acao, { method:'POST', mode:'no-cors', body:corpo }).then(deuCerto).catch(deuErro);
+    } else {
+      fetch(DADOS.formspree, { method:'POST', body:new FormData(f), headers:{ 'Accept':'application/json' } })
+        .then(function(r){ if (!r.ok) throw new Error('falhou'); deuCerto(); })
+        .catch(deuErro);
+    }
+  });
+}
+
+// selo pink com borda marinho e "bora!" à mão
+/* =====================================================================
+   DADOS: TUDO O QUE APARECE NA PÁGINA SAI DAQUI.
+   Troque só o que está entre aspas. Campo vazio ("") vira uma lacuna
+   listrada com dica, ou esconde a seção quando ela depende dele.
+   ===================================================================== */
+var DADOS = {
+  // Seu nome completo (aparece no menu, na capa, no rodapé e na mensagem do WhatsApp)
+  nome: "Luísa Costa",
+  // Seu @ do Instagram, sem o @
+  instagram: "bylucosta_",
+  // WhatsApp com 55 + DDD + número, só números. Se ficar vazio, os botões viram e-mail.
+  whatsapp: "5511996520408",
+  // E-mail de contato (usado se não houver WhatsApp)
+  email: "luisacosta.ugc@gmail.com",
+  // Cidade onde você mora
+  cidade: "São Paulo",
+  // Link do site depois de publicado (ex.: https://luisacosta.vercel.app). Troque também o MEU-LINK lá no topo do arquivo, nas tags og:url e og:image.
+  site: "",
+  // Formulário de orçamento via GOOGLE FORMS. Cole aqui o link de "Pré-preencher formulário" do seu Forms,
+  // gerado com as palavras nome, email, empresa e mensagem escritas nos campos (nessa ordem de sentido).
+  // Vazio = formulário escondido (a não ser que o formspree abaixo esteja preenchido).
+  googleForm: "",
+  // Alternativa ao Google Forms: endereço do Formspree (ex.: https://formspree.io/f/abcdwxyz). Só é usado se googleForm estiver vazio.
+  formspree: "",
+  // ID do site no Umami (ex.: 1a2b3c4d-...). Vazio = sem métricas.
+  umami: "",
+  // Seus nichos numa frase (resumo pra textos de compartilhamento)
+  nichosResumo: "beleza e autocuidado, casa e decor, bem-estar e fit, comidas e bebidas e experiências",
+  // Frase da capa. A vírgula divide as 2 linhas: antes = caixa alta, depois = itálico pink.
+  frase: "Conteúdo que converte, com cara de conversa",
+  // Fotos: salve com estes nomes na pasta midia
+  fotoCapa: "midia/capa.jpg",
+  fotoSobre: "midia/sobre.jpg",
+  // Fotinha redonda da faixa final (tipo foto de perfil). Se não existir, usa a foto da capa.
+  fotoPerfil: "midia/perfil.jpg",
+  // Frase embaixo de "Bora criar juntos?"
+  agenda: "Agenda aberta, respondo em até 48h. Me conta o produto e o prazo que eu te mando a proposta.",
+  // Texto do Sobre mim. Cada item entre aspas vira um parágrafo.
+  sobreTexto: [
+    "Sou publicitária, formada pela ESPM, tenho 27 anos e 6 anos de experiência no marketing de multinacionais. Hoje uso essa bagagem para criar conteúdo UGC, unindo estratégia e criatividade em vídeos autênticos, que geram conexão de verdade com quem assiste.",
+    "Sou daquelas que sempre acham um jeito mais prático de fazer as coisas. E é assim que eu mostro o seu produto: dentro de uma rotina de verdade, do jeito que eu contaria para uma amiga."
+  ],
+  // Palavras da faixa que passa rolando logo abaixo da capa. Lista vazia = faixa escondida.
+  palavrasChave: ["UGC", "criativos para redes sociais", "roteiros que vendem", "fotos UGC", "@bylucosta_"],
+
+  // CARROSSÉIS (seção "Carrosséis & fotos", logo depois dos trabalhos por nicho).
+  // Cada carrossel é uma pasta com os slides numerados: 1.jpg, 2.jpg, 3.jpg...
+  // titulo: nome que aparece (ex.: a marca) | nicho: etiqueta em cima | slides: quantos arquivos tem na pasta
+  // Sem foto salva, o slide vira uma lacuna listrada mostrando o caminho certo.
+  carrosseis: [
+    { titulo: "", nicho: "", pasta: "midia/carrosseis/1", slides: 6 },
+    { titulo: "", nicho: "", pasta: "midia/carrosseis/2", slides: 6 },
+    { titulo: "", nicho: "", pasta: "midia/carrosseis/3", slides: 6 },
+    { titulo: "", nicho: "", pasta: "midia/carrosseis/4", slides: 6 }
+  ],
+
+  // FOTOS UGC: passam rolando em duas fileiras. Clicando, abre a foto grande.
+  // Acrescente ou tire linhas à vontade. Lista vazia = esconde as fileiras.
+  fotosUgc: [
+    "midia/fotos/1.jpg", "midia/fotos/2.jpg", "midia/fotos/3.jpg", "midia/fotos/4.jpg", "midia/fotos/5.jpg",
+    "midia/fotos/6.jpg", "midia/fotos/7.jpg", "midia/fotos/8.jpg", "midia/fotos/9.jpg", "midia/fotos/10.jpg"
+  ],
+
+  // Cards da seção "Serviços". objetivo: etiqueta | titulo | texto | destaque: true = card pink com selo "recorrente"
+  servicos: [
+    { objetivo: "anunciar", titulo: "Criativos para redes sociais", texto: "Vídeos pensados para performar tanto em anúncios pagos quanto no orgânico do perfil da marca." },
+    { objetivo: "vender", titulo: "Fotos UGC", texto: "Fotos do seu produto em cenas reais, captando os detalhes que fazem diferença na hora da compra." },
+    { objetivo: "vender", titulo: "UGC para e-commerce", texto: "Vídeos autênticos de produto pra sua loja vender todo dia, com a naturalidade de quem realmente usa." },
+    { objetivo: "construir marca", titulo: "Pacote mensal", texto: "Conteúdo toda semana, com calendário combinado e preço especial.", destaque: true }
+  ],
+
+  // Etapas da faixa "Como eu trabalho com as marcas": nome | chamada (itálico) | texto
+  etapas: [
+    { nome: "Conversa inicial",   chamada: "vamos conversar",       texto: "Entendo a marca, o produto, o público e o objetivo do projeto." },
+    { nome: "Moodboard",          chamada: "alinhar o olhar",       texto: "Reúno ideias e referências e crio uma direção visual pro conteúdo." },
+    { nome: "Roteiro e briefing", chamada: "construir a história",  texto: "A gente alinha formato, ideia e mensagem do vídeo." },
+    { nome: "Produção e entrega", chamada: "mão na massa",          texto: "Gravo e entrego o conteúdo em até 10 dias depois de receber o produto." }
+  ],
+  // Seus 3 MELHORES vídeos (não os mais recentes). Os 3 aparecem do mesmo tamanho.
+  // titulo: curto | nicho | formato: ADS, review, unboxing, tutorial ou nativo
+  // video: arquivo .mp4 | capa: imagem opcional antes de tocar | res: resultado real (ex.: "116 vendas"), vazio = sem selo
+  destaques: [
+    { titulo: "", nicho: "", formato: "", video: "midia/destaques/1.mp4", capa: "", res: "" },
+    { titulo: "", nicho: "", formato: "", video: "midia/destaques/2.mp4", capa: "", res: "" },
+    { titulo: "", nicho: "", formato: "", video: "midia/destaques/3.mp4", capa: "", res: "" }
+  ],
+  // Galeria UGC: uma aba por nicho, mínimo 3 vídeos em cada. A pasta de cada nicho usa o nome sem acento e sem espaço.
+  // Link pra abrir direto num nicho: seusite.com/?c=beleza-e-autocuidado, ?c=casa-e-decor, ?c=bem-estar-e-fit, ?c=comidas-e-bebidas, ?c=experiencias
+  nichos: [
+    { nome: "Beleza e autocuidado", videos: [
+      { titulo: "", formato: "", video: "midia/nichos/beleza-e-autocuidado/1.mp4" },
+      { titulo: "", formato: "", video: "midia/nichos/beleza-e-autocuidado/2.mp4" },
+      { titulo: "", formato: "", video: "midia/nichos/beleza-e-autocuidado/3.mp4" }
+    ]},
+    { nome: "Casa e decor", videos: [
+      { titulo: "", formato: "", video: "midia/nichos/casa-e-decor/1.mp4" },
+      { titulo: "", formato: "", video: "midia/nichos/casa-e-decor/2.mp4" },
+      { titulo: "", formato: "", video: "midia/nichos/casa-e-decor/3.mp4" }
+    ]},
+    { nome: "Bem-estar e fit", videos: [
+      { titulo: "", formato: "", video: "midia/nichos/bem-estar-e-fit/1.mp4" },
+      { titulo: "", formato: "", video: "midia/nichos/bem-estar-e-fit/2.mp4" },
+      { titulo: "", formato: "", video: "midia/nichos/bem-estar-e-fit/3.mp4" }
+    ]},
+    { nome: "Comidas e bebidas", videos: [
+      { titulo: "", formato: "", video: "midia/nichos/comidas-e-bebidas/1.mp4" },
+      { titulo: "", formato: "", video: "midia/nichos/comidas-e-bebidas/2.mp4" },
+      { titulo: "", formato: "", video: "midia/nichos/comidas-e-bebidas/3.mp4" }
+    ]},
+    { nome: "Experiências", videos: [
+      { titulo: "", formato: "", video: "midia/nichos/experiencias/1.mp4" },
+      { titulo: "", formato: "", video: "midia/nichos/experiencias/2.mp4" },
+      { titulo: "", formato: "", video: "midia/nichos/experiencias/3.mp4" }
+    ]}
+  ],
+  // Depoimentos REAIS de marcas. texto: a frase | marca: nome | detalhe: contexto (ex.: "campanha de lançamento, 3 vídeos")
+  // print: opcional, imagem do print (ex.: "midia/print-marca.jpg"). Nunca invente.
+  // Enquanto nenhum tiver texto ou print, a seção "O que as marcas falam" fica escondida.
+  elogios: [
+    { texto: "", marca: "", detalhe: "", print: "" },
+    { texto: "", marca: "", detalhe: "", print: "" },
+    { texto: "", marca: "", detalhe: "", print: "" }
+  ],
+  // Marcas que você já atendeu. Pode ser só o nome ("Marca X") ou com logo: { nome: "Marca X", logo: "midia/logos/marca-x.png" }
+  // Vazio = a faixa rolando e a lista "Marcas que já atendi" ficam escondidas.
+  marcas: [],
+  // Perguntas frequentes. Preencha "resposta" com 1 frase sua.
+  duvidas: [
+    { pergunta: "Onde posso usar o conteúdo?", resposta: "Orgânico, anúncios pagos e site, conforme o pacote." },
+    { pergunta: "Por quanto tempo?",           resposta: "3, 6 ou 12 meses de uso de imagem." },
+    { pergunta: "Tem exclusividade?",          resposta: "Sob consulta, com valor à parte." },
+    { pergunta: "Qual o prazo?",               resposta: "Até 10 dias após receber o produto." }
+  ]
+};
+</script>
+</body>
+</html>
