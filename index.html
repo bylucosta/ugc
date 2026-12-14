@@ -240,7 +240,7 @@ section{scroll-margin-top:68px}
 
 /* ---------- vídeos ---------- */
 .vbox{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:var(--marinho);cursor:pointer}
-.vbox video{width:100%;height:100%;object-fit:cover}
+.vbox video,.vbox.yt img{width:100%;height:100%;object-fit:cover}
 .vbox.vazio{cursor:default;background:var(--branco)}
 .vbox .play{position:absolute;left:12px;bottom:12px;width:40px;height:40px;border-radius:50%;background:var(--branco);color:var(--marinho);border:var(--linha);display:grid;place-items:center;font-size:14px;pointer-events:none}
 .res{position:absolute;top:12px;left:12px;z-index:2;background:var(--limao);color:var(--marinho);border:var(--linha);border-radius:999px;padding:6px 12px;font:700 13px/1 var(--f-texto);letter-spacing:.04em;text-transform:uppercase}
@@ -375,6 +375,8 @@ section{scroll-margin-top:68px}
 .player{position:fixed;inset:0;z-index:100;background:#13244AE8;display:flex;align-items:center;justify-content:center;padding:20px}
 .player-caixa{position:relative;height:min(88vh,860px);aspect-ratio:9/16;max-width:100%}
 .player video{width:100%;height:100%;border-radius:18px;background:#000;object-fit:contain}
+.player iframe{display:block;width:100%;height:100%;border:0;border-radius:18px;background:#000}
+.player video[hidden]{display:none}
 .player-fechar{position:absolute;top:-6px;right:-58px;width:46px;height:46px;border-radius:50%;border:2px solid var(--branco);background:var(--marinho);color:var(--branco);font-size:22px;line-height:1}
 .player-titulo{position:absolute;left:0;right:0;bottom:-34px;text-align:center;color:var(--branco);font:500 13px/1.2 var(--f-texto);letter-spacing:.08em;text-transform:uppercase}
 
@@ -897,7 +899,13 @@ function montarCuriosidades(lista){
 }
 
 /* ---------- vídeos ---------- */
-var VIDEOS_LINK_SOCIAL = /instagram\.com|tiktok\.com|drive\.google|youtu/i;
+var VIDEOS_LINK_SOCIAL = /instagram\.com|tiktok\.com|drive\.google/i;
+
+// pega o código do vídeo em links do YouTube (shorts, youtu.be, watch?v=, embed)
+function idYoutube(link){
+  var m = String(link || '').match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:shorts\/|embed\/|live\/|watch\?(?:.*&)?v=))([\w-]{11})/i);
+  return m ? m[1] : '';
+}
 
 function blocoVideo(item, o){
   var box = el('div','vbox');
@@ -908,11 +916,20 @@ function blocoVideo(item, o){
     box.appendChild(lacuna('video', dica || o.dica, o.arquivo));
   };
   if (!cam){ vazio(); return box; }
-  if (/^https?:\/\//i.test(cam) && VIDEOS_LINK_SOCIAL.test(cam)){
-    console.warn('Esse link não toca na página. Baixe o .mp4 e salve em: ' + o.arquivo, cam);
-    vazio('Link de rede social não toca aqui. Baixe o .mp4 e salve neste caminho:');
+  var yt = idYoutube(cam);
+  if (!yt && /^https?:\/\//i.test(cam) && (VIDEOS_LINK_SOCIAL.test(cam) || /youtu/i.test(cam))){
+    console.warn('Esse link não toca na página. Use um link do YouTube ou um .mp4 em: ' + o.arquivo, cam);
+    vazio('Esse link não toca aqui. Use um link do YouTube (não listado) ou um .mp4 neste caminho:');
     return box;
   }
+  if (yt){
+    // YouTube: mostra só a capa (leve) e abre o vídeo no player grande ao clicar
+    box.classList.add('yt');
+    var img = document.createElement('img');
+    img.loading = 'lazy'; img.decoding = 'async'; img.alt = '';
+    img.src = cheio(item.capa) ? caminho(item.capa) : 'https://i.ytimg.com/vi/' + yt + '/hqdefault.jpg';
+    box.appendChild(img);
+  } else {
   var v = document.createElement('video');
   v.muted = true; v.setAttribute('muted','');
   v.playsInline = true; v.setAttribute('playsinline','');
@@ -923,6 +940,7 @@ function blocoVideo(item, o){
   v.addEventListener('error', function(){ vazio(); });
   v.src = caminho(cam) + '#t=0.1';
   box.appendChild(v);
+  }
   if (cheio(item.res)) box.appendChild(el('span','res', h(item.res)));
   box.appendChild(el('span','play','▶'));
   box.tabIndex = 0;
@@ -933,7 +951,9 @@ function blocoVideo(item, o){
   box.addEventListener('click', abre);
   box.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); abre(); } });
 
-  if (o.auto){
+  if (yt){
+    // capa parada: nada a fazer aqui
+  } else if (o.auto){
     // toca sozinho, sem som, enquanto estiver na tela
     if ('IntersectionObserver' in window){
       new IntersectionObserver(function(ents){
@@ -956,11 +976,23 @@ function abrirPlayer(item){
   document.querySelectorAll('.vbox video').forEach(function(x){ x.pause(); });
   focoAntes = document.activeElement;
   pl.querySelector('.player-titulo').textContent = item.titulo || '';
-  v.src = caminho(item.video);
-  v.muted = false;
+  var yt = idYoutube(item.video);
   pl.hidden = false;
   document.body.style.overflow = 'hidden';
-  tocar(v);
+  if (yt){
+    v.hidden = true;
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + yt + '?autoplay=1&playsinline=1&rel=0&modestbranding=1';
+    f.title = item.titulo || 'Vídeo';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    pl.querySelector('.player-caixa').insertBefore(f, v);
+  } else {
+    v.hidden = false;
+    v.src = caminho(item.video);
+    v.muted = false;
+    tocar(v);
+  }
   pl.querySelector('.player-fechar').focus();
   medirVideo(item);
 }
@@ -968,6 +1000,7 @@ function fecharPlayer(){
   var pl = $('player'), v = pl.querySelector('video');
   if (pl.hidden) return;
   v.pause(); v.removeAttribute('src'); v.load();
+  pl.querySelectorAll('iframe').forEach(function(f){ f.remove(); });
   pl.hidden = true;
   document.body.style.overflow = '';
   if (focoAntes) focoAntes.focus();
@@ -1313,7 +1346,7 @@ function abrirNicho(i){
   var pasta = 'midia/nichos/' + slug(n.nome) + '/';
   n.videos.forEach(function(v, k){
     var card = el('article');
-    card.appendChild(blocoVideo(v, { auto:false, dica:'Vídeo de ' + n.nome.toLowerCase() + ' em 9:16 (.mp4).', arquivo: v.video || (pasta + (k+1) + '.mp4') }));
+    card.appendChild(blocoVideo(v, { auto:false, dica:'Vídeo de ' + n.nome.toLowerCase() + ' em 9:16 (link do YouTube ou .mp4).', arquivo: v.video || (pasta + (k+1) + '.mp4') }));
     card.appendChild(el('div','legenda',
       '<strong>' + (cheio(v.titulo) ? h(v.titulo) : mini('título curto')) + '</strong>' +
       '<small>' + (cheio(v.formato) ? h(v.formato) : mini('formato')) + '</small>'));
@@ -1466,13 +1499,14 @@ var DADOS = {
   ],
   // Seus 3 MELHORES vídeos (não os mais recentes). Os 3 aparecem do mesmo tamanho.
   // titulo: curto | nicho | formato: ADS, review, unboxing, tutorial ou nativo
-  // video: arquivo .mp4 | capa: imagem opcional antes de tocar | res: resultado real (ex.: "116 vendas"), vazio = sem selo
+  // video: link do YouTube (não listado; pode ser /shorts/) ou arquivo .mp4 | capa: imagem opcional (sem capa, usa a do YouTube) | res: resultado real (ex.: "116 vendas"), vazio = sem selo
   destaques: [
     { titulo: "", nicho: "", formato: "", video: "midia/destaques/1.mp4", capa: "", res: "" },
     { titulo: "", nicho: "", formato: "", video: "midia/destaques/2.mp4", capa: "", res: "" },
     { titulo: "", nicho: "", formato: "", video: "midia/destaques/3.mp4", capa: "", res: "" }
   ],
   // Galeria UGC: uma aba por nicho, mínimo 3 vídeos em cada. A pasta de cada nicho usa o nome sem acento e sem espaço.
+  // Em "video" cole o link do YouTube (não listado) ou o caminho do .mp4.
   // Link pra abrir direto num nicho: seusite.com/?c=beleza-e-autocuidado, ?c=casa-e-decor, ?c=bem-estar-e-fit, ?c=comidas-e-bebidas, ?c=experiencias
   nichos: [
     { nome: "Beleza e autocuidado", videos: [
