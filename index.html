@@ -927,7 +927,14 @@ function blocoVideo(item, o){
     box.classList.add('yt');
     var img = document.createElement('img');
     img.loading = 'lazy'; img.decoding = 'async'; img.alt = '';
-    img.src = cheio(item.capa) ? caminho(item.capa) : 'https://i.ytimg.com/vi/' + yt + '/hqdefault.jpg';
+    // capa do YouTube na maior qualidade (maxresdefault); se não existir, cai pra hqdefault
+    var capaYt = 'https://i.ytimg.com/vi/' + yt + '/';
+    img.src = cheio(item.capa) ? caminho(item.capa) : capaYt + 'maxresdefault.jpg';
+    img.addEventListener('load', function(){
+      // o YouTube devolve uma imagem cinza de 120px quando não tem a versão grande
+      if (img.naturalWidth <= 120 && img.src.indexOf('maxresdefault') > -1) img.src = capaYt + 'hqdefault.jpg';
+    });
+    img.addEventListener('error', function(){ if (img.src.indexOf('hqdefault') < 0) img.src = capaYt + 'hqdefault.jpg'; });
     box.appendChild(img);
   } else {
   var v = document.createElement('video');
@@ -1018,7 +1025,7 @@ function ligarUmami(){
 function medirVideo(item){
   try {
     if (!window.umami || typeof window.umami.track !== 'function') return;
-    var nome = item.titulo || String(item.video).split('/').pop().replace(/\.mp4$/i,'');
+    var nome = item.titulo ? item.titulo + (item.formato ? ' ' + item.formato : '') : String(item.video).split('/').pop().replace(/\.mp4$/i,'');
     var ev = ('video-' + slug(nome)).slice(0, 50).replace(/-+$/,'');
     window.umami.track(ev);
   } catch(e){}
@@ -1255,10 +1262,11 @@ function montar(){
   D.destaques.slice(0,3).forEach(function(d, i){
     var card = el('article','dest-card');
     card.appendChild(blocoVideo(d, { auto: false, dica: 'Os melhores na frente, não os mais recentes.', arquivo: 'midia/destaques/' + (i+1) + '.mp4' }));
-    var meta = [d.nicho, d.formato].filter(cheio).map(h).join(' · ');
+    // embaixo do vídeo: só a marca e o formato (o nicho fica guardado no DADOS, mas não aparece)
+    var meta = cheio(d.formato) ? h(d.formato) : '';
     card.appendChild(el('div','legenda',
-      '<strong>' + (cheio(d.titulo) ? h(d.titulo) : mini('título curto')) + '</strong>' +
-      '<small>' + (meta || mini('nicho · formato')) + '</small>'));
+      '<strong>' + (cheio(d.titulo) ? h(d.titulo) : mini('marca')) + '</strong>' +
+      '<small>' + (meta || mini('formato')) + '</small>'));
     dc.appendChild(card);
   });
 
@@ -1498,39 +1506,39 @@ var DADOS = {
     { nome: "Produção e entrega", chamada: "mão na massa",          texto: "Gravo e entrego o conteúdo em até 10 dias depois de receber o produto." }
   ],
   // Seus 3 MELHORES vídeos (não os mais recentes). Os 3 aparecem do mesmo tamanho.
-  // titulo: curto | nicho | formato: ADS, review, unboxing, tutorial ou nativo
+  // titulo: só o nome da marca | nicho (guardado, não aparece) | formato: aparece embaixo da marca
   // video: link do YouTube (não listado; pode ser /shorts/) ou arquivo .mp4 | capa: imagem opcional (sem capa, usa a do YouTube) | res: resultado real (ex.: "116 vendas"), vazio = sem selo
   destaques: [
-    { titulo: "Vult · linha hidratação", nicho: "Beleza e autocuidado", formato: "Depoimento", video: "https://youtube.com/shorts/07jWFmDDtys", capa: "", res: "" },
-    { titulo: "Camicado · Home Style Blue Blossom", nicho: "Casa e decor", formato: "Apresentação", video: "https://youtube.com/shorts/WFg1o1RIdnc", capa: "", res: "" },
-    { titulo: "Risqué · sérum hidratante de cutículas", nicho: "Beleza e autocuidado", formato: "Apresentação", video: "https://youtube.com/shorts/-UAk0uysYY4", capa: "", res: "" }
+    { titulo: "Vult", nicho: "Beleza e autocuidado", formato: "Depoimento", video: "https://youtube.com/shorts/07jWFmDDtys", capa: "", res: "" },
+    { titulo: "Camicado", nicho: "Casa e decor", formato: "Apresentação", video: "https://youtube.com/shorts/WFg1o1RIdnc", capa: "", res: "" },
+    { titulo: "Risqué", nicho: "Beleza e autocuidado", formato: "Apresentação", video: "https://youtube.com/shorts/-UAk0uysYY4", capa: "", res: "" }
   ],
   // Galeria UGC: uma aba por nicho, mínimo 3 vídeos em cada. A pasta de cada nicho usa o nome sem acento e sem espaço.
   // Em "video" cole o link do YouTube (não listado) ou o caminho do .mp4.
   // Link pra abrir direto num nicho: seusite.com/?c=beleza-e-autocuidado, ?c=casa-e-decor, ?c=bem-estar-e-fit, ?c=comidas-e-bebidas, ?c=experiencias
   nichos: [
     { nome: "Beleza e autocuidado", videos: [
-      { titulo: "Vult · linha hidratação", formato: "Depoimento", video: "https://youtube.com/shorts/07jWFmDDtys" },
-      { titulo: "Risqué · sérum hidratante de cutículas", formato: "Apresentação", video: "https://youtube.com/shorts/-UAk0uysYY4" },
-      { titulo: "Vult · linha hidratação", formato: "Visual & sensorial", video: "https://youtube.com/shorts/sf7ajBgbUpg" }
+      { titulo: "Vult", formato: "Depoimento", video: "https://youtube.com/shorts/07jWFmDDtys" },
+      { titulo: "Risqué", formato: "Apresentação", video: "https://youtube.com/shorts/-UAk0uysYY4" },
+      { titulo: "Vult", formato: "Visual & sensorial", video: "https://youtube.com/shorts/sf7ajBgbUpg" }
     ]},
     { nome: "Casa e decor", videos: [
-      { titulo: "Camicado · Home Style Blue Blossom", formato: "Apresentação", video: "https://youtube.com/shorts/WFg1o1RIdnc" },
+      { titulo: "Camicado", formato: "Apresentação", video: "https://youtube.com/shorts/WFg1o1RIdnc" },
       { titulo: "", formato: "", video: "" },
       { titulo: "", formato: "", video: "" }
     ]},
     { nome: "Bem-estar e fit", videos: [
-      { titulo: "Stay Green · proteína vegetal", formato: "Depoimento", video: "https://youtube.com/shorts/dAYHLoQfIao" },
-      { titulo: "Kaisan · roupa de academia", formato: "Apresentação", video: "https://youtube.com/shorts/eCpNVtkY7RA" },
-      { titulo: "NotCo · bebida proteica", formato: "Apresentação", video: "https://youtube.com/shorts/SPhFRr4pnsc" }
+      { titulo: "Stay Green", formato: "Depoimento", video: "https://youtube.com/shorts/dAYHLoQfIao" },
+      { titulo: "Kaisan", formato: "Apresentação", video: "https://youtube.com/shorts/eCpNVtkY7RA" },
+      { titulo: "NotCo", formato: "Apresentação", video: "https://youtube.com/shorts/SPhFRr4pnsc" }
     ]},
     { nome: "Comidas e bebidas", videos: [
-      { titulo: "Chás Leão · chá gelado (infusão)", formato: "Visual & sensorial", video: "https://youtube.com/shorts/EwyrGIXxoiU" },
-      { titulo: "NotCo · leite vegetal", formato: "Como usar", video: "https://youtube.com/shorts/cpcntQAZSrc" },
+      { titulo: "Chás Leão", formato: "Visual & sensorial", video: "https://youtube.com/shorts/EwyrGIXxoiU" },
+      { titulo: "NotCo", formato: "Como usar", video: "https://youtube.com/shorts/cpcntQAZSrc" },
       { titulo: "", formato: "", video: "" }
     ]},
     { nome: "Experiências", videos: [
-      { titulo: "Folha Gourmet · festival gastronômico", formato: "Apresentação", video: "https://youtube.com/shorts/yJkPdfhkUfw" },
+      { titulo: "Folha Gourmet", formato: "Apresentação", video: "https://youtube.com/shorts/yJkPdfhkUfw" },
       { titulo: "", formato: "", video: "" },
       { titulo: "", formato: "", video: "" }
     ]}
