@@ -280,8 +280,17 @@ section{scroll-margin-top:68px}
 .aba[aria-selected="true"]{background:var(--ceu)}
 .aba:hover{background:var(--ceu-claro)}
 .aba[aria-selected="true"]:hover{background:var(--ceu)}
-.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:780px;margin:0 auto}
+/* trabalhos por nicho: todos numa fileira só, passando pro lado (3 aparecem por vez) */
+.grade-trilho{position:relative;max-width:780px;margin:0 auto}
+.grade{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;align-items:flex-start;padding:2px 0 6px}
+.grade::-webkit-scrollbar{display:none}
+.grade>article{flex:0 0 calc((100% - 44px)/3);min-width:0;scroll-snap-align:start}
 .grade .vbox{border:2px solid var(--marinho);border-radius:16px}
+.grade-seta{position:absolute;top:calc(50% - 50px);z-index:3;box-shadow:var(--sombra);cursor:pointer}
+.grade-seta[hidden]{display:none}
+.grade-ant{left:-70px}
+.grade-prox{right:-70px}
+@media (max-width:980px){ .grade-ant{left:-10px} .grade-prox{right:-10px} }
 .aviso{grid-column:1/-1;font:500 13px/1.4 var(--f-texto);color:var(--marinho70);border:1.5px dashed #13244A80;border-radius:10px;padding:10px 14px;background:var(--branco)}
 
 /* ---------- o que as marcas falam ---------- */
@@ -500,6 +509,9 @@ br.so-cel{display:none}
   .dest-cards::-webkit-scrollbar,.grade::-webkit-scrollbar{display:none}
   .dest-card{flex:0 0 72%;scroll-snap-align:center}
   .grade>article{flex:0 0 58%;scroll-snap-align:center}
+  .grade-trilho{max-width:none}
+  .grade-seta{width:40px;height:40px;font-size:22px;top:calc(50% - 46px)}
+  .grade-ant{left:-6px} .grade-prox{right:-6px}
   .grade .aviso{flex:0 0 80%;align-self:center}
   .campos{grid-template-columns:1fr}
   .duvidas{grid-template-columns:1fr;gap:22px}
@@ -664,7 +676,11 @@ br.so-cel{display:none}
       <p class="sub">Clique em um nicho para ver <br class="so-cel">os trabalhos da categoria.</p>
       <div class="abas" role="tablist" aria-label="Nichos" id="abas"></div>
     </div>
-    <div class="grade" role="tabpanel" id="grade" aria-live="polite"></div>
+    <div class="grade-trilho">
+      <button class="car-seta grade-seta grade-ant" id="grade-ant" type="button" aria-label="Vídeos anteriores" hidden>‹</button>
+      <div class="grade" role="tabpanel" id="grade" aria-live="polite"></div>
+      <button class="car-seta car-seta-cheia grade-seta grade-prox" id="grade-prox" type="button" aria-label="Mais vídeos" hidden>›</button>
+    </div>
   </div>
 </section>
 
@@ -1305,6 +1321,7 @@ function montar(){
   var pedido = slug(new URLSearchParams(location.search).get('c'));
   var inicial = 0;
   D.nichos.forEach(function(n, i){ if (pedido && slug(n.nome) === pedido) inicial = i; });
+  ligarSetasGrade();
   abrirNicho(inicial);
   if (pedido && D.nichos.some(function(n){ return slug(n.nome) === pedido; })){
     setTimeout(function(){ rolarPara('galeria'); }, 250);
@@ -1361,6 +1378,31 @@ function abrirNicho(i){
     g.appendChild(card);
   });
   if (n.videos.length < 3) g.appendChild(el('p','aviso','mínimo 3 vídeos: com menos, tire o nicho'));
+  g.scrollLeft = 0;
+  setasGrade();
+}
+
+/* setinhas da galeria: só aparecem quando tem mais vídeo do que cabe na tela */
+function setasGrade(){
+  var g = $('grade'), ant = $('grade-ant'), prox = $('grade-prox');
+  var sobra = g.scrollWidth - g.clientWidth;
+  var tem = sobra > 4;
+  ant.hidden = prox.hidden = !tem;
+  ant.disabled = g.scrollLeft <= 4;
+  prox.disabled = g.scrollLeft >= sobra - 4;
+}
+function passarGrade(dir){
+  var g = $('grade'), card = g.querySelector('article');
+  var passo = card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(g).columnGap || 0) : g.clientWidth;
+  var calmo = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  g.scrollBy({ left: dir * passo, behavior: calmo ? 'auto' : 'smooth' });
+}
+function ligarSetasGrade(){
+  $('grade-ant').addEventListener('click', function(){ passarGrade(-1); });
+  $('grade-prox').addEventListener('click', function(){ passarGrade(1); });
+  $('grade').addEventListener('scroll', setasGrade, { passive: true });
+  window.addEventListener('resize', setasGrade);
+  window.addEventListener('load', setasGrade);
 }
 
 /* Lê o link de pré-preenchimento do Google Forms e descobre o código (entry.xxx) de cada campo.
