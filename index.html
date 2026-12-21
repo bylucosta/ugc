@@ -477,6 +477,8 @@ section{scroll-margin-top:68px}
   .car-tag,.car-titulo,.car-outros-rot{text-align:center}
   .car-palco{order:3}
   .car-outros-rot{order:4} .car-outros{order:5}
+  .car-outros{display:flex;justify-content:center;gap:12px;max-width:none}
+  .car-mini{flex:0 0 96px}
   .car .btn-preto{order:6;align-self:center;margin-top:28px}
 }
 /* quebra de linha que só existe no celular */
@@ -1103,8 +1105,8 @@ function montarFotos(){
       im.src = caminho(src);
       palco.appendChild(im);
       $('car-conta').textContent = (slide + 1) + '/' + lista.length;
-      $('car-antes').disabled = slide === 0;
-      $('car-depois').disabled = slide === lista.length - 1;
+      // setinhas dão a volta (do último volta pro primeiro), então nunca ficam apagadas
+      $('car-antes').disabled = $('car-depois').disabled = lista.length < 2;
       $('car-pontos').innerHTML = lista.map(function(_, i){ return '<i' + (i === slide ? ' class="ativo"' : '') + '></i>'; }).join('');
     };
     var escolher = function(i){
@@ -1112,10 +1114,12 @@ function montarFotos(){
       var c = cars[i];
       $('car-tag').textContent = [comE(c.nicho), lista.length + (lista.length > 1 ? ' slides' : ' slide')].filter(cheio).join(' · ');
       $('car-titulo').textContent = nomeCarrossel(c, i);
-      $('car-outros').querySelectorAll('.car-mini').forEach(function(b, j){ b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+      // o que está grande some das miniaturas: embaixo ficam só os outros
+      $('car-outros').querySelectorAll('.car-mini').forEach(function(b, j){ b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); b.hidden = j === i; });
       mostrar();
     };
-    var ir = function(d){ var n = slide + d; if (n >= 0 && n < lista.length){ slide = n; mostrar(); } };
+    // em ciclo: depois do último vem o primeiro, e antes do primeiro vem o último
+    var ir = function(d){ if (lista.length < 2) return; slide = (slide + d + lista.length) % lista.length; mostrar(); };
 
     // miniaturas dos carrosséis (a capa é o slide 1)
     $('car-outros').innerHTML = '';
@@ -1126,7 +1130,7 @@ function montarFotos(){
       im.onerror = function(){ im.remove(); };
       im.src = caminho(slidesDe(c)[0]);
       b.appendChild(im); b.appendChild(el('span', '', String(i + 1)));
-      b.addEventListener('click', function(){ escolher(i); });
+      b.addEventListener('click', function(){ escolher(i); palco.focus({ preventScroll: true }); });
       $('car-outros').appendChild(b);
     });
     if (cars.length < 2){ $('car-outros').hidden = true; $('car-outros-rot').hidden = true; }
@@ -1151,9 +1155,10 @@ function montarFotos(){
     escolher(0);
   }
 
-  // --- fotos UGC: duas fileiras rolando em sentidos opostos ---
+  // --- fotos UGC: uma fileira só passando (pra voltar a ter duas, troque FOTOS_FILEIRAS pra 2) ---
   if (!fotos.length){ $('fotos-sub').hidden = true; $('fotos-faixas').hidden = true; return; }
-  var metade = fotos.length > 5 ? Math.ceil(fotos.length / 2) : fotos.length;
+  var FOTOS_FILEIRAS = 1;
+  var metade = FOTOS_FILEIRAS > 1 && fotos.length > 5 ? Math.ceil(fotos.length / 2) : fotos.length;
   var filas = [fotos.slice(0, metade), fotos.slice(metade)].filter(function(f){ return f.length; });
   var contador = 0;
   filas.forEach(function(fila, k){
@@ -1388,14 +1393,16 @@ function setasGrade(){
   var sobra = g.scrollWidth - g.clientWidth;
   var tem = sobra > 4;
   ant.hidden = prox.hidden = !tem;
-  ant.disabled = g.scrollLeft <= 4;
-  prox.disabled = g.scrollLeft >= sobra - 4;
 }
+// em ciclo: no último, a setinha da direita volta pro primeiro (e a da esquerda, no primeiro, vai pro último)
 function passarGrade(dir){
   var g = $('grade'), card = g.querySelector('article');
   var passo = card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(g).columnGap || 0) : g.clientWidth;
   var calmo = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  g.scrollBy({ left: dir * passo, behavior: calmo ? 'auto' : 'smooth' });
+  var sobra = g.scrollWidth - g.clientWidth, jeito = calmo ? 'auto' : 'smooth';
+  if (dir > 0 && g.scrollLeft >= sobra - 4) g.scrollTo({ left: 0, behavior: jeito });
+  else if (dir < 0 && g.scrollLeft <= 4) g.scrollTo({ left: sobra, behavior: jeito });
+  else g.scrollBy({ left: dir * passo, behavior: jeito });
 }
 function ligarSetasGrade(){
   $('grade-ant').addEventListener('click', function(){ passarGrade(-1); });
@@ -1521,11 +1528,10 @@ var DADOS = {
   carrosseis: [
     { titulo: "", nicho: "", pasta: "midia/carrosseis/1", slides: 6 },
     { titulo: "", nicho: "", pasta: "midia/carrosseis/2", slides: 6 },
-    { titulo: "", nicho: "", pasta: "midia/carrosseis/3", slides: 6 },
-    { titulo: "", nicho: "", pasta: "midia/carrosseis/4", slides: 6 }
+    { titulo: "", nicho: "", pasta: "midia/carrosseis/3", slides: 6 }
   ],
 
-  // FOTOS UGC: passam rolando em duas fileiras. Clicando, abre a foto grande.
+  // FOTOS UGC: passam rolando numa fileira só. Clicando, abre a foto grande.
   // Acrescente ou tire linhas à vontade. Lista vazia = esconde as fileiras.
   fotosUgc: [
     "midia/fotos/1.jpg", "midia/fotos/2.jpg", "midia/fotos/3.jpg", "midia/fotos/4.jpg", "midia/fotos/5.jpg",
